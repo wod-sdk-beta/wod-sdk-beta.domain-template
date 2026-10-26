@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../conventions/design/identity/product.schema.json",
+  "manifest": 1,
+  "name": "{{Brand}}",
+  "description": "{{ONE_LINE_WHAT_THIS_IS}}"
+}
