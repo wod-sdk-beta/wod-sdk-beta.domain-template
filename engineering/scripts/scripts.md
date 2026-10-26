@@ -21,4 +21,4 @@ Release helpers `publish-packages.yml` calls; each runs from anywhere in the rep
 - A job runs only when its sources changed since its newest tag; the tag is pushed before the publish.
 - No release commit, no GitHub Release for `be-v` / `fe-v`; the notes are the commit log between tags.
 - Arming, once per repo: nuget.org trusted-publishing policy for `publish-packages.yml`, then the repository variable
-  `PUBLISH_PACKAGES=true`. npm: publish `0.0.1` by hand, add the trusted publisher, push the tag `fe-v0.0.1`.
+  `PUBLISH_PACKAGES=true`. npm: publish `0.0.1` by hand and add the trusted publisher; `next-version.sh fe` reads npm, so no tag.
