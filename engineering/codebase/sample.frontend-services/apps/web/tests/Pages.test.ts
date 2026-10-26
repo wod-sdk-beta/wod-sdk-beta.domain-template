@@ -12,6 +12,13 @@ afterEach(() => {
 });
 
 const status = { data: { service: 'sample', status: 'ok', version: '0.1.4+abc1234' } };
+const greeting = { data: { message: 'Hello, world!', greetedAtUtc: '2026-10-26T00:00:00+00:00' } };
+
+/** Answers the console's two same-origin calls: the service status and the greetings contract. */
+function answer(input: RequestInfo | URL) {
+  const url = new URL(input instanceof Request ? input.url : String(input), 'https://sample.example.test');
+  return Response.json(url.pathname === '/api/system/status' ? status : greeting);
+}
 
 /** Mounts the app at `path`, routed as in the browser but over memory history. */
 async function renderAt(path: string) {
@@ -25,15 +32,16 @@ async function renderAt(path: string) {
 }
 
 describe('console route', () => {
-  it('shows the running versions and embeds the greeting widget', async () => {
+  it('shows the running versions, composes the admin status panel and embeds the greeting widget', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => Response.json(status)),
+      vi.fn(async (input: RequestInfo | URL) => answer(input)),
     );
     const wrapper = await renderAt('/');
 
     expect(wrapper.get('[aria-label="App version"]').text()).toBe('app test');
     expect(wrapper.get('[aria-label="API version"]').text()).toBe('api 0.1.4+abc1234');
+    expect(wrapper.get('[aria-label="Greetings contract status"]').text()).toBe('answering');
     expect(wrapper.find('input[name="name"]').exists()).toBe(true);
   });
 });

@@ -17,7 +17,8 @@ The code lives in `sample.backend-services/` (.NET) and `sample.frontend-service
 
 ## Frontend
 
-A pnpm workspace: `packages/fe-sample` (`@wow-two-beta/fe-sample`, published) and `apps/web` (hosted pages and console,
-private). `scripts/deploy.mjs` copies `apps/web/dist/` to `sample.backend-services/service/Sample.Api/wwwroot/`.
+A pnpm workspace: `packages/fe-sample` (`@wow-two-beta/fe-sample`, published: `./contracts`, `./kit`, `./admin`) and
+`apps/web` (hosted pages and the console that composes `./admin`, private). `scripts/deploy.mjs` copies
+`apps/web/dist/` to `sample.backend-services/service/Sample.Api/wwwroot/`.
 
 Rules: wow-two-ws/conventions/development/repo/structure/domain-structure.md

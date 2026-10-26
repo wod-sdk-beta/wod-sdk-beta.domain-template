@@ -24,6 +24,7 @@
 | Backlog — every unbuilt item | `engineering/planning/backlog.md` |
 | Active version | newest `engineering/planning/version-track/v{X.Y}/v{X.Y}.md` |
 | Working rules for agents | `engineering/development/rules.md` |
+| Repository — how it was created, GitHub settings, rollout state | `engineering/development/development.md` § Repository |
 | Deploy / ops | `engineering/deployment/deployment.md` |
 | What deploys — service, sites, settings, dev check | `engineering/deployment/deploy.yml` |
 | Releases — versions, tags, verification | `engineering/scripts/scripts.md` |
@@ -46,5 +47,5 @@
 ### `codebase/sample.frontend-services/`
 | Project | What it is |
 |---|---|
-| `packages/fe-sample` | `@wow-two-beta/fe-sample`: contract mirror, `GreetingWidget`, forward to the hosted page |
-| `apps/web` | hosted pages (`/greet`) and the console (`/`), served by `Sample.Api` |
+| `packages/fe-sample` | `@wow-two-beta/fe-sample`: `./contracts` mirror, `./kit` (`GreetingWidget`, forward to the hosted page), `./admin` (`GreetingsStatusPanel`) |
+| `apps/web` | hosted pages (`/greet`) and the console (`/`, composing `./admin`), served by `Sample.Api` |

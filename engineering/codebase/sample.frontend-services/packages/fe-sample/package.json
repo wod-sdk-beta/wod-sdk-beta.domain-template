@@ -1,7 +1,7 @@
 {
   "name": "@wow-two-beta/fe-sample",
   "version": "0.0.0",
-  "description": "Sample domain UI: the Greetings contract, an embeddable greeting widget and the forward to the hosted page.",
+  "description": "Sample domain UI: the Greetings contract, an embeddable greeting widget, the forward to the hosted page and the console's status panel.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -25,6 +25,11 @@
       "types": "./dist/kit/index.d.ts",
       "import": "./dist/kit/index.js",
       "default": "./dist/kit/index.js"
+    },
+    "./admin": {
+      "types": "./dist/admin/index.d.ts",
+      "import": "./dist/admin/index.js",
+      "default": "./dist/admin/index.js"
     }
   },
   "scripts": {

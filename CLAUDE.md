@@ -20,7 +20,7 @@ engineering/             ← the HOW
 ├── research/ · scripts/ ← analyses · release helpers publish-packages.yml calls
 └── codebase/            ← THE CODE — only place code lives
     ├── sample.backend-services/    ← Sample.BackendServices.slnx: packages/{Abstractions,Module,Client,Testing} · service/Sample.Api · tests/Sample.Tests.*
-    └── sample.frontend-services/   ← pnpm workspace: packages/fe-sample (npm) · apps/web (hosted pages + console)
+    └── sample.frontend-services/   ← pnpm workspace: packages/fe-sample (npm: contracts · kit · admin) · apps/web (hosted pages + console)
 ```
 
 ## Rules
@@ -30,9 +30,12 @@ engineering/             ← the HOW
   `Sample.Tests.Conformance` runs the one suite (`GreetingsBrokerConformance`, in `packages/Testing`) against both.
 - A package references only what its layer row allows; the service takes the packages by `ProjectReference` and adds
   only hosting, the HTTP mirror of the contract and the hosted pages.
+- Management screens ship in `fe-sample`'s `./admin` export; `apps/web`'s console composes them and builds none itself.
 - Package versions come from tags (`be-v*` NuGet, `fe-v*` npm) in `publish-packages.yml`; never commit a version,
   never create a GitHub Release for a package tag. The image version comes from the version track (`v*`).
 - Core is pinned (`BackendSdkVersion`, the exact `@wow-two-beta/fe`); a needed core change goes to core first, then the
   pin moves here. `core-latest.yml` tests the newest core nightly; a red run is a fix here, not a gate.
 - Schema changes are `packages/Module/Migrations/NNN-name/{Apply,Rollback}.sql` pairs; never edit an applied one.
 - The backend build runs the frontend build (`BuildSpa`), so it needs Node and pnpm; no test tier needs Docker.
+- Repository creation, GitHub settings, rollout state and hand steps: `engineering/development/development.md`
+  § Repository.

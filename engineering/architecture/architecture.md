@@ -24,5 +24,5 @@ Client ──HTTP──► service/Sample.Api ──► Module ──► the ser
 | `packages/Client` | Forms 2/3 over the service's HTTP API |
 | `packages/Testing` | the fake and the conformance suite |
 | `service/Sample.Api` | hosting, the HTTP mirror of the contract, the hosted pages and console |
-| `fe-sample` | the TypeScript contract mirror, the embeddable widget, the forward to the hosted page |
-| `apps/web` | hosted pages (`/greet`) and console (`/`), on `fe-sample` through its exports |
+| `fe-sample` | the TypeScript contract mirror, the embeddable widget, the forward to the hosted page, the management screens (`./admin`) |
+| `apps/web` | hosted pages (`/greet`) and console (`/`, composing `fe-sample/admin`), on `fe-sample` through its exports |

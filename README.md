@@ -12,7 +12,7 @@
 | `WoW2.Sdk.Beta.Be.Sample.Module` — Form 1, in process | nuget.org | `10.y.z-beta` · `be-v*` | `dotnet add package WoW2.Sdk.Beta.Be.Sample.Module --prerelease` |
 | `WoW2.Sdk.Beta.Be.Sample.Client` — Forms 2 and 3, over HTTP | nuget.org | `10.y.z-beta` · `be-v*` | `dotnet add package WoW2.Sdk.Beta.Be.Sample.Client --prerelease` |
 | `WoW2.Sdk.Beta.Be.Sample.Testing` — fake and conformance suite | nuget.org | `10.y.z-beta` · `be-v*` | `dotnet add package WoW2.Sdk.Beta.Be.Sample.Testing --prerelease` |
-| `@wow-two-beta/fe-sample` — contract mirror, widget, forward | npm | `0.0.z` · `fe-v*` | `pnpm add @wow-two-beta/fe-sample` |
+| `@wow-two-beta/fe-sample` — contract mirror, widget, forward, admin panels | npm | `0.0.z` · `fe-v*` | `pnpm add @wow-two-beta/fe-sample` |
 | `sample` service image | GHCR | `X.Y.Z` · `v*` | `ghcr.io/wow-two-sdk-beta/{{REPO_NAME}}/sample`, deployed by Wheelhouse |
 
 A product pins the family with one `SampleSdkVersion` property beside `BackendSdkVersion`.

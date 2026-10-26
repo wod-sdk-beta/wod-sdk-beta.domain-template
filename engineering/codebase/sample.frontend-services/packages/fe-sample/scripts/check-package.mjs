@@ -1,5 +1,6 @@
 // Packed-consumer check: packs the package as npm would publish it, installs the archive into a throwaway consumer
-// beside its peers, then imports the runtime-safe entries and type-checks every export through the manifest only.
+// beside its peers, then imports the runtime-safe entries and type-checks every export through the manifest only;
+// it fails when an entry the domain shape requires (./contracts, ./kit, ./admin) is missing.
 //   node scripts/check-package.mjs [--output <path.tgz>]   keeps the checked archive at <path.tgz> for the publish
 import { execFileSync } from 'node:child_process';
 import {
@@ -28,7 +29,15 @@ const fail = (message) => {
   throw new Error(message);
 };
 
+// The public entries a domain package ships (domain-structure § Frontend): the contract mirror, the embeddable kit and
+// the management screens a console composes.
+const requiredExports = ['./contracts', './kit', './admin'];
+
 try {
+  for (const key of requiredExports) {
+    if (!manifest.exports?.[key]) fail(`The package must export ${key} (domain-structure § Frontend)`);
+  }
+
   // The fe sdk peer floor follows the pinned dev version: >=0.0.n <0.1.0 (domain-structure § Core).
   const pinned = manifest.devDependencies?.['@wow-two-beta/fe'];
   const expectedPeer = `>=${pinned} <0.1.0`;
