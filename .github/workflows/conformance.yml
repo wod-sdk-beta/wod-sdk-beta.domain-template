@@ -56,7 +56,7 @@ jobs:
           connection="Host=database;Database=sample;Username=sample;Password=sample"
           docker network create conformance
           docker run --detach --name database --network conformance \
-            --env POSTGRES_DB=sample --env POSTGRES_USER=sample --env POSTGRES_PASSWORD=sample postgres:16-alpine
+            --env POSTGRES_DB=sample --env POSTGRES_USER=sample --env POSTGRES_PASSWORD=sample postgres:18-alpine
           for _ in $(seq 1 30); do
             docker exec database pg_isready --host 127.0.0.1 -U sample -d sample >/dev/null 2>&1 && break
             sleep 2

@@ -11,7 +11,7 @@ namespace Sample.Tests.Conformance.Greetings;
 /// <summary>Form 1: the module wired as a consumer wires it, over a PostgreSQL container its own set builds.</summary>
 public sealed class ModuleFixture : IAsyncLifetime
 {
-    private readonly PostgresFixture postgres = new(new PostgreSqlBuilder().WithImage("postgres:16-alpine").Build());
+    private readonly PostgresFixture postgres = new(new PostgreSqlBuilder().WithImage("postgres:18-alpine").Build());
 
     /// <summary>Gets the clock the module stamps greetings with.</summary>
     public FakeTimeProvider Clock { get; } = new(DateTimeOffset.UnixEpoch.AddDays(1));

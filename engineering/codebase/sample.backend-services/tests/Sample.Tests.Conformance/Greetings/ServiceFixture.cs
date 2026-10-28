@@ -35,7 +35,7 @@ public sealed class ServiceFixture : IAsyncLifetime
         }
         else
         {
-            postgres = new PostgresFixture(new PostgreSqlBuilder().WithImage("postgres:16-alpine").Build());
+            postgres = new PostgresFixture(new PostgreSqlBuilder().WithImage("postgres:18-alpine").Build());
             await postgres.StartAsync();
             var connectionString = postgres.ConnectionString;
             host = new WebApiTestHost<Program>

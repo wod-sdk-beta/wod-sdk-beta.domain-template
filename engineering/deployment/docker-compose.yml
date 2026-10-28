@@ -9,7 +9,7 @@
 # Wheelhouse target, which fills it from the target's own database.
 services:
   database:
-    image: postgres:16-alpine
+    image: postgres:18-alpine
     environment:
       POSTGRES_DB: sample
       POSTGRES_USER: sample
@@ -17,7 +17,7 @@ services:
     ports:
       - "127.0.0.1:8387:5432"
     volumes:
-      - database:/var/lib/postgresql/data
+      - database:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U sample -d sample"]
       interval: 5s
