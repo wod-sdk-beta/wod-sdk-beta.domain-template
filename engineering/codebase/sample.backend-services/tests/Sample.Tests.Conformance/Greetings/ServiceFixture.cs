@@ -1,21 +1,23 @@
-using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Testcontainers.PostgreSql;
 using WoW.Two.Sdk.Beta.Be.Sample.Client;
 using WoW.Two.Sdk.Beta.Be.Testing;
+using WoW.Two.Sdk.Beta.Be.Testing.Containers.Postgres;
 
 namespace Sample.Tests.Conformance.Greetings;
 
 /// <summary>Forms 2 and 3: the client wired as a consumer wires it, against the service host.</summary>
-/// <remarks>By default the host runs in process (WebApplicationFactory) over a throwaway SQLite file. With
-/// <c>CONFORMANCE_BASE_URL</c> set, the client calls that running host or image instead, on the real clock.</remarks>
+/// <remarks>By default the host runs in process (WebApplicationFactory) over a PostgreSQL container; it boots as a local
+/// run, so it applies the module's set. With <c>CONFORMANCE_BASE_URL</c> set, the client calls that running host or image
+/// instead, on the real clock, and no container starts.</remarks>
 public sealed class ServiceFixture : IAsyncLifetime
 {
     /// <summary>Holds the variable that points the suite at a running host or image.</summary>
     public const string BaseUrlVariable = "CONFORMANCE_BASE_URL";
 
-    private readonly string databasePath = Path.Combine(Path.GetTempPath(), $"sample-conformance-host-{Guid.NewGuid():N}.db");
     private readonly Uri? runningHost = Environment.GetEnvironmentVariable(BaseUrlVariable) is { Length: > 0 } url ? new Uri(url) : null;
+    private PostgresFixture? postgres;
     private WebApiTestHost<Program>? host;
 
     /// <summary>Gets the clock the service stamps greetings with.</summary>
@@ -24,7 +26,7 @@ public sealed class ServiceFixture : IAsyncLifetime
     /// <summary>Gets the consumer's container.</summary>
     public ServiceProvider Services { get; private set; } = null!;
 
-    Task IAsyncLifetime.InitializeAsync()
+    async Task IAsyncLifetime.InitializeAsync()
     {
         var services = new ServiceCollection().AddLogging();
         if (runningHost is not null)
@@ -33,11 +35,14 @@ public sealed class ServiceFixture : IAsyncLifetime
         }
         else
         {
+            postgres = new PostgresFixture(new PostgreSqlBuilder().WithImage("postgres:16-alpine").Build());
+            await postgres.StartAsync();
+            var connectionString = postgres.ConnectionString;
             host = new WebApiTestHost<Program>
             {
                 ConfigureConfigurationHook = configuration => configuration.AddInMemoryCollection(new Dictionary<string, string?>
                 {
-                    ["DatabaseSettings:ConnectionString"] = $"Data Source={databasePath}",
+                    ["DatabaseSettings:ConnectionString"] = connectionString,
                     ["Logging:LogLevel:Default"] = "Warning",
                 }),
             };
@@ -47,7 +52,6 @@ public sealed class ServiceFixture : IAsyncLifetime
         }
 
         Services = services.BuildServiceProvider(validateScopes: true);
-        return Task.CompletedTask;
     }
 
     async Task IAsyncLifetime.DisposeAsync()
@@ -57,8 +61,6 @@ public sealed class ServiceFixture : IAsyncLifetime
             return;
 
         await host.DisposeAsync();
-        SqliteConnection.ClearAllPools();
-        foreach (var path in new[] { databasePath, databasePath + "-shm", databasePath + "-wal" })
-            File.Delete(path);
+        await postgres!.DisposeAsync();
     }
 }

@@ -5,9 +5,9 @@ The packages ship separately, from `publish-packages.yml` (`engineering/scripts/
 
 | File | Role |
 |---|---|
-| `deploy.yml` | descriptor 2: one service, `sample` (`/health`, 256 MB, the typed required key `DatabaseSettings:ConnectionString`, a `data` volume); sites `app` (public, primary) and `console` (private), both at `/` and `/api`; `dotnetEnvironment: true` and the `verify` dev check |
+| `deploy.yml` | descriptor 2: one service, `sample` (`/health`, 256 MB, the typed required key `DatabaseSettings:ConnectionString`, `needs: [postgres]`); sites `app` (public, primary) and `console` (private), both at `/` and `/api`; `dotnetEnvironment: true` and the `verify` dev check |
 | `Dockerfile` | three stages: build the frontend workspace (`fe-sample`, then `apps/web`), publish `service/Sample.Api` with its packages and the pages in `wwwroot`, run on `aspnet` with `curl` |
-| `docker-compose.yml` | local verification: the image with its SQLite file on a named volume, on `http://127.0.0.1:8385` |
+| `docker-compose.yml` | local verification: PostgreSQL (loopback `8387`), the one-shot `sample-migrate` running the image's `migrate`, then the service on `http://127.0.0.1:8385` |
 
 ## Contract with Wheelhouse
 
@@ -16,15 +16,32 @@ The packages ship separately, from `publish-packages.yml` (`engineering/scripts/
   setting keys (`settings.keys`) into the bundle; the runner needs Wheelhouse v0.5 or later.
 - Version: `X.Y` from the newest `planning/version-track/v{X.Y}/`; the image tag and `GET /api/system/status` report the
   same `X.Y.Z`, plus the build's commit after a `+`. Package releases (`be-v*`, `fe-v*`) never move it.
-- Settings a target provides in `/app/appsettings.Target.json`: `DatabaseSettings:ConnectionString`
-  (`Data Source=/data/sample.db`); `Deployment:TrustedProxies` or `Deployment:TrustedNetworks` names the ingress.
-- Database: SQLite on the `data` volume, one instance per environment; the host applies the module's pending
-  migrations before it serves. `GET /health` answers 200 only while the database answers.
+- Settings a target provides in `/app/appsettings.Target.json`: `DatabaseSettings:ConnectionString`, which Wheelhouse
+  fills from the target's PostgreSQL database; `Deployment:TrustedProxies` or `Deployment:TrustedNetworks` names the
+  ingress.
+- Database: PostgreSQL, the target's own (`needs: [postgres]`); the module's set lives in schema `sample`. `GET /health`
+  answers 200 only while the database answers.
+- Migrations: the image answers `dotnet Sample.Api.dll migrate <verb>`, with exits `0` done · `1` refused · `2` failed ·
+  `3` busy and a last `migrate-result` line. A deploy runs the bare `migrate` (apply, then seed) from the release image
+  before the first service restarts, once `deploy.yml` declares its `migrate:` item (pipelines v0.12.0); a deployed boot
+  only verifies the levels and refuses to serve a database behind it. `migrate sets --json` needs no database.
 - Dev check: after a dev rollout, `verify` curls `$VERIFY_SERVICE_SAMPLE/health` and `/api/greetings` with
   `Host: localhost`; `HostFilteringTests` replays the descriptor's requests.
 - After each main image publish, `conformance.yml` runs the contract suite against the released image.
 
 ## Local run
+
+- An IDE run reads `service/Sample.Api/appsettings.Local.json` (gitignored; the `https` launch profile sets
+  `LOCAL_SETTINGS=true`) for its connection string. `docker compose up -d database` (from this folder) starts the local
+  PostgreSQL on loopback `8387`:
+
+```json
+{ "DatabaseSettings": { "ConnectionString": "Host=127.0.0.1;Port=8387;Database=sample;Username=sample;Password=sample" } }
+```
+
+- A local run (`Development` without `DEPLOY_ENVIRONMENT`) creates the database if missing and applies pending
+  migrations at boot; `dotnet run --project service/Sample.Api -- migrate check` reports the levels without writing.
+- Local image check:
 
 ```bash
 docker build --build-arg APP_VERSION=0.1.99 --build-arg VCS_REF=$(git rev-parse HEAD) \

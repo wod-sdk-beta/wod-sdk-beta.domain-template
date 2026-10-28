@@ -1,7 +1,3 @@
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
-using WoW.Two.Sdk.Beta.Be.Data.Dapper;
-using WoW.Two.Sdk.Beta.Be.Data.EntityFrameworkCore;
-using WoW.Two.Sdk.Beta.Be.Data.Migrations.Bespoke;
 using WoW.Two.Sdk.Beta.Be.Sample.Module;
 using WoW.Two.Sdk.Beta.Be.Web.Json;
 
@@ -9,23 +5,12 @@ namespace Sample.Api.Configurations;
 
 public static partial class HostConfiguration
 {
-    /// <summary>Hosts the Form 1 module over the service's SQLite store, with the migrator over the module's SQL.</summary>
+    /// <summary>Hosts the Form 1 module over the service's PostgreSQL database; the module registers its own migration set.</summary>
     private static WebApplicationBuilder AddSampleModule(this WebApplicationBuilder builder)
     {
-        // Resolved lazily, so a test host's configuration overrides still reach the connection string.
-        builder.Services.AddSingleton(provider => new DatabaseSettings
-        {
-            ConnectionString = ResolveConnectionString(provider.GetRequiredService<IConfiguration>()),
-        });
-        builder.Services.AddSingleton<IDbConnectionFactory>(provider =>
-            new SqliteConnectionFactory(provider.GetRequiredService<DatabaseSettings>().ConnectionString));
-        builder.Services.AddSample()
-            .Configure<DatabaseSettings>((options, database) => options.ConnectionString = database.ConnectionString);
-        builder.Services.AddDatabaseBespokeMigrations(typeof(SampleModuleAssembly).Assembly, migrations =>
-        {
-            migrations.Provider = DatabaseProvider.Sqlite;
-            migrations.Version = MigrationVersionMapper.ToVersion(typeof(HostConfiguration).Assembly);
-        });
+        // Resolved on first use, so a test host's configuration overrides still reach the connection string.
+        builder.Services.AddSample(SampleModuleConstants.ServiceSchemaOwner)
+            .Configure<IConfiguration>((options, configuration) => options.ConnectionString = ResolveConnectionString(configuration));
         return builder;
     }
 

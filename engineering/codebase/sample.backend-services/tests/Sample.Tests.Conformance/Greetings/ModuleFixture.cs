@@ -1,15 +1,17 @@
-using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Time.Testing;
+using Testcontainers.PostgreSql;
+using WoW.Two.Sdk.Beta.Be.Data;
+using WoW.Two.Sdk.Beta.Be.Foundation.Results;
 using WoW.Two.Sdk.Beta.Be.Sample.Module;
-using WoW.Two.Sdk.Beta.Be.Testing.Data.Migrations;
+using WoW.Two.Sdk.Beta.Be.Testing.Containers.Postgres;
 
 namespace Sample.Tests.Conformance.Greetings;
 
-/// <summary>Form 1: the module wired as a consumer wires it, over a throwaway SQLite file its own migrations build.</summary>
+/// <summary>Form 1: the module wired as a consumer wires it, over a PostgreSQL container its own set builds.</summary>
 public sealed class ModuleFixture : IAsyncLifetime
 {
-    private readonly string databasePath = Path.Combine(Path.GetTempPath(), $"sample-conformance-{Guid.NewGuid():N}.db");
+    private readonly PostgresFixture postgres = new(new PostgreSqlBuilder().WithImage("postgres:16-alpine").Build());
 
     /// <summary>Gets the clock the module stamps greetings with.</summary>
     public FakeTimeProvider Clock { get; } = new(DateTimeOffset.UnixEpoch.AddDays(1));
@@ -19,20 +21,18 @@ public sealed class ModuleFixture : IAsyncLifetime
 
     async Task IAsyncLifetime.InitializeAsync()
     {
-        var connectionString = $"Data Source={databasePath}";
-        await using (var migrator = MigratorHarness.CreateSqlite(connectionString, typeof(SampleModuleAssembly).Assembly))
-            await migrator.Runner.ApplyPendingAsync("test", CancellationToken.None);
-
+        await postgres.StartAsync();
         var services = new ServiceCollection().AddLogging().AddSingleton<TimeProvider>(Clock);
-        services.AddSample().Configure(options => options.ConnectionString = connectionString);
+        services.AddSample().Configure(options => options.ConnectionString = postgres.ConnectionString);
         Services = services.BuildServiceProvider(validateScopes: true);
+
+        // The consumer's deploy step: every registered set, the module's included.
+        (await Services.MigrateBespokeForDeployAsync()).ValueOrThrow();
     }
 
     async Task IAsyncLifetime.DisposeAsync()
     {
         await Services.DisposeAsync();
-        SqliteConnection.ClearAllPools();
-        foreach (var path in new[] { databasePath, databasePath + "-shm", databasePath + "-wal" })
-            File.Delete(path);
+        await postgres.DisposeAsync();
     }
 }

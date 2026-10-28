@@ -1,31 +1,21 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using WoW.Two.Sdk.Beta.Be.Data.EntityFrameworkCore;
 
 namespace WoW.Two.Sdk.Beta.Be.Sample.Module.Persistence;
 
-/// <summary>The Sample module's context — a pure mapper over the SQL-owned schema in <c>Migrations/</c>.</summary>
-/// <remarks>Internal: consumers reach the store through <c>IGreetingsBroker</c> only, never its tables.</remarks>
+/// <summary>The Sample module's context — a pure mapper over the SQL-owned schema in <c>Migrations/</c>, on snake_case columns.</summary>
+/// <remarks>
+///   - internal: consumers reach the store through <c>IGreetingsBroker</c> only, never its tables
+///   - maps into the module's own schema; the template ships no table, so a domain's first table arrives as its own
+///     migration, then its <c>DbSet</c> here
+/// </remarks>
 /// <param name="options">The context options, configured by <c>AddSample</c>.</param>
-internal sealed class SampleDbContext(DbContextOptions<SampleDbContext> options) : DbContext(options)
+internal sealed class SampleDbContext(DbContextOptions<SampleDbContext> options) : AppDbContextBase(options)
 {
-    /// <summary>Gets the served-greeting log.</summary>
-    public DbSet<GreetingLog> GreetingLogs => Set<GreetingLog>();
-
-    /// <inheritdoc />
-    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
-    {
-        // SQLite cannot ORDER BY a TEXT-stored DateTimeOffset — store it as a sortable binary long instead.
-        configurationBuilder.Properties<DateTimeOffset>().HaveConversion<DateTimeOffsetToBinaryConverter>();
-    }
-
     /// <inheritdoc />
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        var log = modelBuilder.Entity<GreetingLog>();
-        log.ToTable(GreetingLog.TableName);
-        log.HasKey(row => row.Id);
-        log.Property(row => row.Id).HasColumnName("id");
-        log.Property(row => row.Message).HasColumnName("message");
-        log.Property(row => row.GreetedAtUtc).HasColumnName("greeted_at_utc");
+        modelBuilder.HasDefaultSchema(SampleModuleConstants.SchemaName);
+        base.OnModelCreating(modelBuilder);
     }
 }

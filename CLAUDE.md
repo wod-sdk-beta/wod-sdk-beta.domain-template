@@ -35,7 +35,10 @@ engineering/             ← the HOW
   never create a GitHub Release for a package tag. The image version comes from the version track (`v*`).
 - Core is pinned (`BackendSdkVersion`, the exact `@wow-two-beta/fe`); a needed core change goes to core first, then the
   pin moves here. `core-latest.yml` tests the newest core nightly; a red run is a fix here, not a gate.
-- Schema changes are `packages/Module/Migrations/NNN-name/{Apply,Rollback}.sql` pairs; never edit an applied one.
-- The backend build runs the frontend build (`BuildSpa`), so it needs Node and pnpm; no test tier needs Docker.
+- The store is PostgreSQL. Schema changes are `packages/Module/Migrations/NNN-name/{Apply,Rollback}.sql` pairs of the
+  module's named set `sample` (schema `sample`); never edit an applied one. A deploy applies them with the image's
+  `migrate` verb before the release serves; only a local run applies them at boot.
+- The backend build runs the frontend build (`BuildSpa`), so it needs Node and pnpm; every tier but unit needs Docker
+  (PostgreSQL through Testcontainers).
 - Repository creation, GitHub settings, rollout state and hand steps: `engineering/development/development.md`
   § Repository.

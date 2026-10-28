@@ -10,11 +10,6 @@ sample.backend-services/tests/
 **/node_modules/
 **/logs/
 
-# Local SQLite stores — don't ship a dev database into an image layer
-**/*.db
-**/*.db-shm
-**/*.db-wal
-
 # Settings that never ship in an image: this machine's own, a target's (mounted at deploy) and the retired name
 **/appsettings.Local.json
 **/appsettings.Target.json

@@ -13,7 +13,7 @@
 
 | Form | Implementation | Wire |
 |---|---|---|
-| 1 | `ModuleGreetingsBroker` (Module) | in process; logs to `sample_greeting_logs` |
+| 1 | `ModuleGreetingsBroker` (Module) | in process; stores nothing (the template ships no table) |
 | 2/3 | `ApiGreetingsBroker` (Client) | `GET api/greetings?name=` → `{ data: GreetingModel }`; 400 problem → `Validation`; other failures → `ExternalUnavailable` |
 | fe | `createGreetingsClient` (`fe-sample/kit`) | the same `GET`, from the consumer's origin or the service's |
 

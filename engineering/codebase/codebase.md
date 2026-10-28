@@ -6,14 +6,20 @@ The code lives in `sample.backend-services/` (.NET) and `sample.frontend-service
 
 - `Sample.BackendServices.slnx` groups `Packages/`, `Services/` and `Tests/`.
 - `packages/` holds the NuGet family `WoW2.Sdk.Beta.Be.Sample.*`: `Abstractions` (the contract), `Module` (Form 1,
-  with `Migrations/NNN-name/{Apply,Rollback}.sql`), `Client` (Forms 2/3) and `Testing` (fake + conformance suite).
+  with `Migrations/NNN-name/{Apply,Rollback}.sql`, the named PostgreSQL set `sample` in schema `sample`; its
+  `001-baseline` creates no table, so a domain's first table is `002-…`), `Client` (Forms 2/3) and `Testing` (fake +
+  conformance suite).
   `Directory.Build.props` makes them packable by path; the core pin in `Directory.Packages.props` is their floor.
-- `service/Sample.Api` hosts the module by `ProjectReference`: `AddApiDefaults()` / `UseApiDefaults()`, the migrator
-  over the module's SQL, `GreetingsController` (the HTTP mirror of the contract), `SystemController`, and the pages in
-  `wwwroot/` (filled by the `BuildSpa` target; `-p:BuildSpa=false` skips it).
-- Tests: `Unit` (package logic), `Integration` (the module over a throwaway SQLite file), `E2E` (the host in process:
-  wire, pages, `/health`, the descriptor's dev check), `Conformance` (one suite against module, client and fake),
-  `Migrations` (the module's SQL). None needs Docker. Run them with `dotnet test Sample.BackendServices.slnx`.
+- `service/Sample.Api` hosts the module by `ProjectReference`: `AddApiDefaults()` / `UseApiDefaults()`, the module's
+  set claimed as `service`, `GreetingsController` (the HTTP mirror of the contract), `SystemController`, and the pages in
+  `wwwroot/` (filled by the `BuildSpa` target; `-p:BuildSpa=false` skips it). `Program.cs` answers `migrate <verb>`
+  (`check`, `apply`, `sets --json`, …) before any startup work: the deploy's migrate step. A local run applies at
+  boot; any other boot only verifies the levels.
+- Tests: `Unit` (package logic), `Integration` (the module over PostgreSQL, its set in its own schema), `E2E` (the host
+  in process over PostgreSQL: wire, pages, `/health`, the descriptor's dev check, the image's `migrate` verbs on the verb
+  harness), `Conformance` (one suite against module, client and fake), `Migrations` (required: the module's set —
+  apply, Apply → Rollback → Apply, the be sdk lint, the idempotency proof). All but `Unit` need Docker. Run them with
+  `dotnet test Sample.BackendServices.slnx`.
 
 ## Frontend
 

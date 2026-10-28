@@ -5,8 +5,8 @@
   </PropertyGroup>
 
   <!--
-    Integration tier — the Form 1 module wired as a consumer wires it (AddSample) over a real, throwaway SQLite file
-    whose schema the module's own migrations build. No HTTP, no Docker.
+    Integration tier — the Form 1 module wired as a consumer wires it (AddSample) over a real PostgreSQL (Docker,
+    Testcontainers) whose schema the module's own set builds, in its own schema. No HTTP.
   -->
   <ItemGroup>
     <PackageReference Include="WoW2.Sdk.Beta.Be.Testing.Data" />

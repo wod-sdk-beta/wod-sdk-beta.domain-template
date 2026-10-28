@@ -1,3 +1,1 @@
--- Inverts 001-baseline — drops the greeting log with its rows. Dev/test recovery only; the log restarts empty.
-
-DROP TABLE IF EXISTS sample_greeting_logs;
+-- 001-baseline created nothing, so its rollback changes nothing: an explicit no-op.

@@ -31,7 +31,8 @@ public static partial class HostConfiguration
     /// <param name="app">The built web application to configure.</param>
     public static async Task<WebApplication> ConfigureAsync(this WebApplication app)
     {
-        // Create the database file if missing and apply the module's pending SQL migrations before serving.
+        // A local run creates the database if missing and applies the module's pending migrations; a deployed boot only
+        // verifies the levels, since the deploy's migrate step (dotnet Sample.Api.dll migrate) applied them before it.
         await app.Services.MigrateBespokeOnStartupAsync(app.Lifetime.ApplicationStopping);
 
         // SDK pipeline: secure headers, compression, the SPA bundle, /health (database readiness) and the SPA fallback.

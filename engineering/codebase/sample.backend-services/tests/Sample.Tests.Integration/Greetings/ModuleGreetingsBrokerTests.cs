@@ -1,61 +1,67 @@
 using AwesomeAssertions;
-using Microsoft.Data.Sqlite;
-using Microsoft.EntityFrameworkCore;
+using Dapper;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Time.Testing;
+using Npgsql;
+using WoW.Two.Sdk.Beta.Be.Data;
+using WoW.Two.Sdk.Beta.Be.Foundation.Results;
 using WoW.Two.Sdk.Beta.Be.Sample.Greetings;
 using WoW.Two.Sdk.Beta.Be.Sample.Module;
-using WoW.Two.Sdk.Beta.Be.Sample.Module.Persistence;
 using WoW.Two.Sdk.Beta.Be.Testing.Data.Migrations;
 
 namespace Sample.Tests.Integration.Greetings;
 
-/// <summary>The module over a real store: every greeting it serves lands in its log table.</summary>
-public sealed class ModuleGreetingsBrokerTests : IAsyncLifetime
+/// <summary>The module wired as a consumer wires it, over a real PostgreSQL its own set builds in its own schema.</summary>
+/// <param name="fixture">A container for the class, reset before each test.</param>
+public sealed class ModuleGreetingsBrokerTests(MigratorPostgresFixture fixture) : IClassFixture<MigratorPostgresFixture>, IAsyncLifetime
 {
-    private readonly string databasePath = Path.Combine(Path.GetTempPath(), $"sample-integration-{Guid.NewGuid():N}.db");
     private readonly FakeTimeProvider clock = new(DateTimeOffset.UnixEpoch.AddDays(1));
     private ServiceProvider services = null!;
 
-    private string ConnectionString => $"Data Source={databasePath}";
-
     public async Task InitializeAsync()
     {
-        await using (var migrator = MigratorHarness.CreateSqlite(ConnectionString, typeof(SampleModuleAssembly).Assembly))
-            await migrator.Runner.ApplyPendingAsync("test", CancellationToken.None);
-
+        await fixture.ResetAsync();
         var collection = new ServiceCollection().AddLogging().AddSingleton<TimeProvider>(clock);
-        collection.AddSample().Configure(options => options.ConnectionString = ConnectionString);
+        collection.AddSample().Configure(options => options.ConnectionString = fixture.ConnectionString);
         services = collection.BuildServiceProvider(validateScopes: true);
+
+        // The consumer's deploy step: every registered set, the module's included.
+        (await services.MigrateBespokeForDeployAsync()).ValueOrThrow();
     }
 
-    public async Task DisposeAsync()
+    public async Task DisposeAsync() => await services.DisposeAsync();
+
+    [Fact]
+    public async Task AddSample_ShouldApplyItsSet_InTheModulesOwnSchema()
     {
-        await services.DisposeAsync();
-        SqliteConnection.ClearAllPools();
-        foreach (var path in new[] { databasePath, databasePath + "-shm", databasePath + "-wal" })
-            File.Delete(path);
+        await using var connection = new NpgsqlConnection(fixture.ConnectionString);
+
+        var tables = (await connection.QueryAsync<string>(
+            "select table_schema || '.' || table_name from information_schema.tables where table_schema in ('public', @schema)",
+            new { schema = SampleModuleConstants.SchemaName })).ToList();
+
+        tables.Should().Contain($"{SampleModuleConstants.SchemaName}.{SampleModuleConstants.MigrationSetName}_migration_history")
+            .And.NotContain(table => table.StartsWith("public.", StringComparison.Ordinal), "the module writes nothing into the consumer's schema");
     }
 
     [Fact]
-    public async Task GreetAsync_ShouldLogTheGreeting_WhenItIsServed()
+    public async Task GreetAsync_ShouldStampTheGreeting_WhenItIsServed()
     {
-        await using (var scope = services.CreateAsyncScope())
-            await scope.ServiceProvider.GetRequiredService<IGreetingsBroker>().GreetAsync("Sample");
+        await using var scope = services.CreateAsyncScope();
 
-        await using var read = services.CreateAsyncScope();
-        var logs = await read.ServiceProvider.GetRequiredService<SampleDbContext>().GreetingLogs.ToListAsync();
-        logs.Should().ContainSingle().Which.Should().Match<GreetingLog>(log =>
-            log.Message == "Hello, Sample!" && log.GreetedAtUtc == clock.GetUtcNow());
+        var greeting = (await scope.ServiceProvider.GetRequiredService<IGreetingsBroker>().GreetAsync("Sample")).ValueOrThrow();
+
+        greeting.Message.Should().Be("Hello, Sample!");
+        greeting.GreetedAtUtc.Should().Be(clock.GetUtcNow());
     }
 
     [Fact]
-    public async Task GreetAsync_ShouldLogNothing_WhenTheNameIsRejected()
+    public async Task GreetAsync_ShouldRefuse_WhenTheNameIsTooLong()
     {
-        await using (var scope = services.CreateAsyncScope())
-            await scope.ServiceProvider.GetRequiredService<IGreetingsBroker>().GreetAsync(new string('a', GreetingConstants.MaxNameLength + 1));
+        await using var scope = services.CreateAsyncScope();
 
-        await using var read = services.CreateAsyncScope();
-        (await read.ServiceProvider.GetRequiredService<SampleDbContext>().GreetingLogs.CountAsync()).Should().Be(0);
+        var result = await scope.ServiceProvider.GetRequiredService<IGreetingsBroker>().GreetAsync(new string('a', GreetingConstants.MaxNameLength + 1));
+
+        result.Should().BeOfType<Result<GreetingModel>.Failure>();
     }
 }

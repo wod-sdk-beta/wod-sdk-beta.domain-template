@@ -20,7 +20,7 @@ A product pins the family with one `SampleSdkVersion` property beside `BackendSd
 ## Forms
 
 ```csharp
-// Form 1 — in process, over the product's own database (it applies the module's migrations)
+// Form 1 — in process, over the product's own PostgreSQL database; its migrate verbs apply the module's set
 services.AddSample().Configure(options => options.ConnectionString = "...");
 
 // Forms 2 and 3 — over the running Sample service; the product's code does not change
@@ -40,7 +40,12 @@ engineering/             ← the how: architecture (contract, package registry),
 ## Run it (dev)
 
 ```bash
-# Service (the https launch profile sets LOCAL_SETTINGS=true, so an optional appsettings.Local.json applies)
+# Database: the compose file's local PostgreSQL (port in engineering/deployment/deployment.md); appsettings.Local.json
+# (gitignored) points the service at it, read because the https launch profile sets LOCAL_SETTINGS=true. A local run
+# applies pending migrations at boot.
+docker compose -f engineering/deployment/docker-compose.yml up -d database
+
+# Service
 cd engineering/codebase/sample.backend-services && dotnet run --project service/Sample.Api --launch-profile https
 
 # Pages and console, proxied to the service
@@ -50,8 +55,8 @@ cd engineering/codebase/sample.frontend-services && pnpm install --frozen-lockfi
 ## Test it
 
 ```bash
-# Backend: unit, integration, E2E, conformance and migration tiers (SQLite, no Docker); the build also builds the
-# frontend workspace, so Node and pnpm are required
+# Backend: unit, integration, E2E, conformance and migrations tiers; all but unit run PostgreSQL in Docker
+# (Testcontainers), and the build also builds the frontend workspace, so Node and pnpm are required
 cd engineering/codebase/sample.backend-services && dotnet test Sample.BackendServices.slnx
 
 # Frontend: lint, tests (builds fe-sample first), production build, packed-consumer check

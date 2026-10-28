@@ -9,7 +9,11 @@ wow-two-ws/conventions/development/repo/structure/domain-structure.md. Repo delt
   namespaces root at `WoW.Two.Sdk.Beta.Be.Sample`, and its row joins `engineering/architecture/package-registry.md`.
 - The contract (`Abstractions`) holds no DI registration, options binding or I/O; a new broker member gets a
   conformance case in `packages/Testing` that every implementation passes.
-- Store: SQLite through `DatabaseSettings:ConnectionString` (`DB_CONNECTION` wins). Tables carry the `sample_` prefix,
-  since a Form 1 consumer applies them beside its own. A new table is a new
-  `packages/Module/Migrations/NNN-name/{Apply,Rollback}.sql` pair; never edit an applied one.
-- `dotnet test Sample.BackendServices.slnx` runs every tier; the backend build needs Node and pnpm for the pages.
+- Store: PostgreSQL through `DatabaseSettings:ConnectionString` (`DB_CONNECTION` wins). The module owns the named set
+  and schema `sample` (`SampleModuleConstants`), claimed as `module` in a Form 1 product and as `service` by
+  `Sample.Api`. Tables live in that schema and carry the `sample_` prefix. A new table is a new
+  `packages/Module/Migrations/NNN-name/{Apply,Rollback}.sql` pair, starting at `002`; never edit an applied one. Each
+  file is idempotent and expands, or carries `-- @contract since=vX.Y`; the migrations tier lints and proves both.
+- `dotnet Sample.Api.dll migrate` is the deploy's step; `check`, `plan` and `sets --json` write nothing.
+- `dotnet test Sample.BackendServices.slnx` runs every tier; the backend build needs Node and pnpm for the pages, and
+  every tier but unit needs Docker.

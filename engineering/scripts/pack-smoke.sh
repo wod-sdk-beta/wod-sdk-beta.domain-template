@@ -47,7 +47,7 @@ using WoW.Two.Sdk.Beta.Be.Sample.Module;
 using WoW.Two.Sdk.Beta.Be.Sample.Testing.Greetings;
 
 var formOne = new ServiceCollection();
-formOne.AddSample().Configure(options => options.ConnectionString = "Data Source=:memory:");
+formOne.AddSample().Configure(options => options.ConnectionString = "Host=localhost;Database=sample");
 
 var formThree = new ServiceCollection();
 formThree.AddSampleClient(options => options.BaseAddress = new Uri("https://service.example.test/"));

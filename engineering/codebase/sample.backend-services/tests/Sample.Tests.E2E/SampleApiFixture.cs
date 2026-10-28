@@ -1,49 +1,40 @@
-using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Configuration;
+using Testcontainers.PostgreSql;
 using WoW.Two.Sdk.Beta.Be.Testing;
+using WoW.Two.Sdk.Beta.Be.Testing.Containers.Postgres;
+using WoW.Two.Sdk.Beta.Be.Testing.MultiHost;
 
 namespace Sample.Tests.E2E;
 
-/// <summary>Boots the real API and its SQL migrations over a throwaway SQLite file.</summary>
-public sealed class SampleApiFixture : IAsyncLifetime
+/// <summary>Boots the real API over an isolated PostgreSQL container; the test host is a local run, so its boot applies the SQL migrations.</summary>
+/// <remarks>Once the product's first table lands, override <c>InitializeStateAsync</c> with <c>postgres.InitializeRespawnerAsync()</c>, so <c>ResetAsync</c> empties it between tests; Respawn refuses a schema with no table.</remarks>
+public sealed class SampleApiFixture : MultiHostFixture, IAsyncLifetime
 {
     /// <summary>Holds the public host the test target allows, beside <c>localhost</c>, as a deployed target's <c>AllowedHosts</c> does.</summary>
     public const string PublicHost = "sample.example.test";
 
-    private readonly string databasePath = Path.Combine(Path.GetTempPath(), $"sample-e2e-{Guid.NewGuid():N}.db");
+    private readonly PostgresFixture postgres;
 
     public SampleApiFixture()
     {
-        Host = new WebApiTestHost<Program>
+        postgres = AddSharedFixture(new PostgresFixture(new PostgreSqlBuilder().WithImage("postgres:16-alpine").Build()));
+        Host = AddHost(new WebApiTestHost<Program>
         {
             ConfigureConfigurationHook = configuration => configuration.AddInMemoryCollection(new Dictionary<string, string?>
             {
-                ["DatabaseSettings:ConnectionString"] = $"Data Source={databasePath}",
+                ["DatabaseSettings:ConnectionString"] = postgres.ConnectionString,
                 ["AllowedHosts"] = PublicHost + ";localhost",
                 ["Logging:LogLevel:Default"] = "Warning",
             }),
-        };
+        });
     }
 
     /// <summary>Gets the booted API host.</summary>
     public WebApiTestHost<Program> Host { get; }
 
-    Task IAsyncLifetime.InitializeAsync()
-    {
-        // Building a client starts the host, which creates the database and applies the migrations.
-        using var client = Host.CreateClient();
-        return Task.CompletedTask;
-    }
+    Task IAsyncLifetime.InitializeAsync() => StartAsync().AsTask();
 
-    async Task IAsyncLifetime.DisposeAsync()
-    {
-        await Host.DisposeAsync();
-
-        // Pooled connections hold the file open, so release them before the files go.
-        SqliteConnection.ClearAllPools();
-        foreach (var path in new[] { databasePath, databasePath + "-shm", databasePath + "-wal" })
-            File.Delete(path);
-    }
+    Task IAsyncLifetime.DisposeAsync() => DisposeAsync().AsTask();
 }
 
 /// <summary>Shares one <see cref="SampleApiFixture"/> across the whole E2E run.</summary>

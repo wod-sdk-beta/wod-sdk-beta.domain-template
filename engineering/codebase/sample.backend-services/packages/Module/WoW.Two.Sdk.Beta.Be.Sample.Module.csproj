@@ -1,11 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Form 1: the greetings capability in the consumer's process, over the consumer's database. Ships its schema as
-    embedded Migrations/NNN-name/{Apply,Rollback}.sql; the host applies them (the service does on boot).
+    Form 1: the greetings capability in the consumer's process, over the consumer's PostgreSQL database. Ships its schema
+    as the named set `sample` (schema `sample`) of embedded Migrations/NNN-name/{Apply,Rollback}.sql; the host's migrate
+    verbs apply it, and a local run's boot.
   -->
   <PropertyGroup>
-    <Description>Sample Form 1: the in-process greetings module over the consumer's database, with its SQL migrations.</Description>
+    <Description>Sample Form 1: the in-process greetings module over the consumer's PostgreSQL database, with its SQL migration set.</Description>
   </PropertyGroup>
 
   <ItemGroup>
@@ -19,7 +20,8 @@
 
   <!-- SQL migrations ship embedded (logical name "Migrations/NNN-name/Apply.sql"), resolved by the SDK migrator. -->
   <ItemGroup>
-    <EmbeddedResource Include="Migrations\**\*.sql">
+    <!-- Exclude Dev/ drafts: unpromoted SQL never ships in the package. -->
+    <EmbeddedResource Include="Migrations\**\*.sql" Exclude="Migrations\Dev\**\*.sql">
       <LogicalName>Migrations/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
@@ -27,6 +29,7 @@
   <ItemGroup>
     <InternalsVisibleTo Include="Sample.Tests.Unit" />
     <InternalsVisibleTo Include="Sample.Tests.Integration" />
+    <InternalsVisibleTo Include="Sample.Tests.Migrations" />
   </ItemGroup>
 
 </Project>

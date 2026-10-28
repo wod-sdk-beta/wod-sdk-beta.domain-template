@@ -38,7 +38,7 @@
 | Project | What it is |
 |---|---|
 | `packages/Abstractions` | the contract: `IGreetingsBroker`, model, constants, error catalogue |
-| `packages/Module` | Form 1: the broker over the module's store, `AddSample()`, embedded SQL migrations |
+| `packages/Module` | Form 1: the broker in process, `AddSample()`, the named PostgreSQL set `sample` of embedded SQL migrations |
 | `packages/Client` | Forms 2/3: the broker over the service's HTTP API, `AddSampleClient()` |
 | `packages/Testing` | fake broker and the conformance suite |
 | `service/Sample.Api` | the deployable host: the module, the HTTP mirror, the hosted pages |
