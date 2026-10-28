@@ -5,15 +5,16 @@ The packages ship separately, from `publish-packages.yml` (`engineering/scripts/
 
 | File | Role |
 |---|---|
-| `deploy.yml` | descriptor 2: one service, `sample` (`/health`, 256 MB, the typed required key `DatabaseSettings:ConnectionString`, `needs: [postgres]`); sites `app` (public, primary) and `console` (private), both at `/` and `/api`; `dotnetEnvironment: true` and the `verify` dev check |
+| `deploy.yml` | descriptor 2: one service, `sample` (`/health`, 256 MB, the typed required key `DatabaseSettings:ConnectionString`, `needs: [postgres]`); sites `app` (public, primary) and `console` (private), both at `/` and `/api`; `dotnetEnvironment: true`, the `verify` dev check and the `migrate:` step |
 | `Dockerfile` | three stages: build the frontend workspace (`fe-sample`, then `apps/web`), publish `service/Sample.Api` with its packages and the pages in `wwwroot`, run on `aspnet` with `curl` |
 | `docker-compose.yml` | local verification: PostgreSQL (loopback `8387`), the one-shot `sample-migrate` running the image's `migrate`, then the service on `http://127.0.0.1:8385` |
 
 ## Contract with Wheelhouse
 
 - Image: `ghcr.io/<owner>/<repo>/sample`, published by `.github/workflows/publish-docker-image.yml` through the shared
-  `delivery.yml` of `wow-two-platform.pipelines` (pinned `v0.10.0`); CI never deploys. `v0.10.0` carries the typed
-  setting keys (`settings.keys`) into the bundle; the runner needs Wheelhouse v0.5 or later.
+  `delivery.yml` of `wow-two-platform.pipelines` (pinned `v0.12.0`); CI never deploys. `v0.10.0` and later carry the
+  typed setting keys (`settings.keys`) into the bundle, and `v0.12.0` the `migrate:` step and the sets each item's
+  image hosts; the runner needs Wheelhouse v0.5 or later.
 - Version: `X.Y` from the newest `planning/version-track/v{X.Y}/`; the image tag and `GET /api/system/status` report the
   same `X.Y.Z`, plus the build's commit after a `+`. Package releases (`be-v*`, `fe-v*`) never move it.
 - Settings a target provides in `/app/appsettings.Target.json`: `DatabaseSettings:ConnectionString`, which Wheelhouse
@@ -23,7 +24,7 @@ The packages ship separately, from `publish-packages.yml` (`engineering/scripts/
   answers 200 only while the database answers.
 - Migrations: the image answers `dotnet Sample.Api.dll migrate <verb>`, with exits `0` done · `1` refused · `2` failed ·
   `3` busy and a last `migrate-result` line. A deploy runs the bare `migrate` (apply, then seed) from the release image
-  before the first service restarts, once `deploy.yml` declares its `migrate:` item (pipelines v0.12.0); a deployed boot
+  before the first service restarts, as `deploy.yml`'s `migrate:` item declares (pipelines v0.12.0); a deployed boot
   only verifies the levels and refuses to serve a database behind it. `migrate sets --json` needs no database.
 - Dev check: after a dev rollout, `verify` curls `$VERIFY_SERVICE_SAMPLE/health` and `/api/greetings` with
   `Host: localhost`; `HostFilteringTests` replays the descriptor's requests.
