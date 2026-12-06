@@ -42,7 +42,7 @@
 | `packages/Client` | Forms 2/3: the broker over the service's HTTP API, `AddSampleClient()` |
 | `packages/Testing` | fake broker and the conformance suite |
 | `service/Sample.Api` | the deployable host: the module, the HTTP mirror, the hosted pages |
-| `tests/Sample.Tests.{Unit,Integration,E2E,Conformance,Migrations}` | the test tiers |
+| `tests/Sample.Tests.{Unit,Architecture,Integration,E2E,Conformance,Migrations}` | the test tiers |
 
 ### `codebase/sample.frontend-services/`
 | Project | What it is |

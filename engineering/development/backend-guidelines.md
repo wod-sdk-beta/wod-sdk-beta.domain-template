@@ -16,4 +16,6 @@ wow-two-ws/conventions/development/repo/structure/domain-structure.md. Repo delt
   file is idempotent and expands, or carries `-- @contract since=vX.Y`; the migrations tier lints and proves both.
 - `dotnet Sample.Api.dll migrate` is the deploy's step; `check`, `plan` and `sets --json` write nothing.
 - `dotnet test Sample.BackendServices.slnx` runs every tier; the backend build needs Node and pnpm for the pages, and
-  every tier but unit needs Docker.
+  every tier but unit and architecture needs Docker.
+- `tests/Sample.Tests.Architecture` is the required architecture tier, free of I/O: entity naming (`*Entity`, singular) over
+  the packages' assemblies and the module's `SampleDbContext`. A new package holding entities joins `EntityNamingTests`.

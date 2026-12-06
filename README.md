@@ -55,7 +55,7 @@ cd engineering/codebase/sample.frontend-services && pnpm install --frozen-lockfi
 ## Test it
 
 ```bash
-# Backend: unit, integration, E2E, conformance and migrations tiers; all but unit run PostgreSQL in Docker
+# Backend: unit, architecture, integration, E2E, conformance and migrations tiers; integration, E2E, conformance and migrations run PostgreSQL in Docker
 # (Testcontainers), and the build also builds the frontend workspace, so Node and pnpm are required
 cd engineering/codebase/sample.backend-services && dotnet test Sample.BackendServices.slnx
 

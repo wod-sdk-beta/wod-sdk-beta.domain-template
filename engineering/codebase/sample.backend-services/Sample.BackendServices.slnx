@@ -9,6 +9,7 @@
     <Project Path="service/Sample.Api/Sample.Api.csproj" />
   </Folder>
   <Folder Name="/Tests/">
+    <Project Path="tests/Sample.Tests.Architecture/Sample.Tests.Architecture.csproj" />
     <Project Path="tests/Sample.Tests.Conformance/Sample.Tests.Conformance.csproj" />
     <Project Path="tests/Sample.Tests.E2E/Sample.Tests.E2E.csproj" />
     <Project Path="tests/Sample.Tests.Integration/Sample.Tests.Integration.csproj" />

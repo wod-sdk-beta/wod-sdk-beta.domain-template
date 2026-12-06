@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <!--
+    Architecture tier, required in every backend repo (architecture-tests.md) — zero I/O: it reads assemblies and the EF
+    model, never a database, network or container (no Docker). The kit's naming bases (EntityNamingTestBase,
+    MappedEntityNamingTestBase) are subclassed in Naming/ over the packages' assemblies and the module's context; the
+    context is built on a provider pointed at a host that does not exist, so building the model never connects.
+  -->
+  <ItemGroup>
+    <PackageReference Include="WoW2.Sdk.Beta.Be.Testing.Data" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+    <PackageReference Include="AwesomeAssertions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\packages\Abstractions\WoW.Two.Sdk.Beta.Be.Sample.Abstractions.csproj" />
+    <ProjectReference Include="..\..\packages\Module\WoW.Two.Sdk.Beta.Be.Sample.Module.csproj" />
+    <ProjectReference Include="..\..\packages\Client\WoW.Two.Sdk.Beta.Be.Sample.Client.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>
