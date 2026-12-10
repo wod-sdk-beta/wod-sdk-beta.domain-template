@@ -1,5 +1,5 @@
 # Publishes the domain's packages from main, with versions derived from tags — CI never commits a version:
-#   job be  the NuGet family WoW2.Sdk.Beta.Be.Sample.*, line 10.y.z-beta, tag be-v{version}, nuget.org
+#   job be  the NuGet family WoW2.Sdk.Beta.Be.Sample.*, line 11.y.z-beta, tag be-v{version}, nuget.org
 #   job fe  @wow-two-beta/fe-sample, line 0.0.z, tag fe-v{version}, npm
 #   job unlist  a manual dispatch with `unlist` hides versions on nuget.org instead (engineering/scripts/unlist-packages.sh)
 # Each job runs only when its sources changed since its newest tag. The tag is pushed before the publish, so a failed
@@ -25,7 +25,7 @@ on:
   workflow_dispatch:
     inputs:
       unlist:
-        description: 'Unlist instead of publishing: a family version (10.0.3-beta) or space-separated <id>@<version> pairs'
+        description: 'Unlist instead of publishing: a family version (11.0.3-beta) or space-separated <id>@<version> pairs'
         required: false
         default: ''
 
