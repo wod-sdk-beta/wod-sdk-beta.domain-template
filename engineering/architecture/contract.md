@@ -2,7 +2,7 @@
 
 *Last updated: {{YYYY-MM-DD}}*
 
-> One broker per capability, the same in every form. Rules: wow-two-ws/conventions/development/capability-forms.md
+> One broker per capability, the same in every form. Rules: wod-ws/conventions/development/capability-forms.md
 > § Contract.
 
 ## Greetings

@@ -1,4 +1,4 @@
-namespace WoW.Two.Sdk.Beta.Be.Sample.Greetings;
+namespace WoD.Sdk.Beta.Be.Sample.Greetings;
 
 /// <summary>Holds the HTTP routes of the greetings contract, shared by the service and the client.</summary>
 public static class GreetingRouteConstants

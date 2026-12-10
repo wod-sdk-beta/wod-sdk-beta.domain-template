@@ -3,7 +3,7 @@
 *Last updated: {{YYYY-MM-DD}}*
 
 Every unbuilt item, grouped; top of each group = next. Shipped work lives in [`version-track/`](version-track/).
-Shape: wow-two-ws/conventions/planning/version-track/version-track.md
+Shape: wod-ws/conventions/planning/version-track/version-track.md
 
 ## Features
 

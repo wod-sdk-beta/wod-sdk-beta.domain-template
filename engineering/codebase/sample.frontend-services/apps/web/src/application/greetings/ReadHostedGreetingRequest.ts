@@ -1,4 +1,4 @@
-import { GreetingRouteConstants } from '@wow-two-beta/fe-sample/contracts';
+import { GreetingRouteConstants } from '@wod-beta/fe-sample/contracts';
 import type { HostedGreetingRequest } from '../../domain/greetings/HostedGreetingRequest';
 
 /** Reads the hosted page's request from its route query; only an absolute http(s) return URL is kept. */

@@ -3,11 +3,11 @@ using Dapper;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Time.Testing;
 using Npgsql;
-using WoW.Two.Sdk.Beta.Be.Data;
-using WoW.Two.Sdk.Beta.Be.Foundation.Results;
-using WoW.Two.Sdk.Beta.Be.Sample.Greetings;
-using WoW.Two.Sdk.Beta.Be.Sample.Module;
-using WoW.Two.Sdk.Beta.Be.Testing.Data.Migrations;
+using WoD.Sdk.Beta.Be.Data;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Sample.Greetings;
+using WoD.Sdk.Beta.Be.Sample.Module;
+using WoD.Sdk.Beta.Be.Testing.Data.Migrations;
 
 namespace Sample.Tests.Integration.Greetings;
 

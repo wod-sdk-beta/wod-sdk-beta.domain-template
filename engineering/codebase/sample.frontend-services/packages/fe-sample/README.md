@@ -1,4 +1,4 @@
-# @wow-two-beta/fe-sample
+# @wod-beta/fe-sample
 
 The Sample domain's UI, in two modes, plus the management screens a console composes:
 
@@ -10,19 +10,19 @@ The Sample domain's UI, in two modes, plus the management screens a console comp
   service's own console composes it; a central console or a product's admin page imports the same export.
 
 ```bash
-pnpm add @wow-two-beta/fe-sample @wow-two-beta/fe vue
+pnpm add @wod-beta/fe-sample @wod-beta/fe vue
 ```
 
 ```ts
-import { GreetingWidget, createGreetingsClient, forwardToHostedGreeting } from '@wow-two-beta/fe-sample/kit';
-import { GreetingRouteConstants, type GreetingModel } from '@wow-two-beta/fe-sample/contracts';
-import { GreetingsStatusPanel } from '@wow-two-beta/fe-sample/admin';
+import { GreetingWidget, createGreetingsClient, forwardToHostedGreeting } from '@wod-beta/fe-sample/kit';
+import { GreetingRouteConstants, type GreetingModel } from '@wod-beta/fe-sample/contracts';
+import { GreetingsStatusPanel } from '@wod-beta/fe-sample/admin';
 ```
 
 The widget and the panels are styled with Tailwind utilities on the fe sdk theme; add the package to the consumer's Tailwind sources:
 
 ```css
-@source '../../node_modules/@wow-two-beta/fe-sample/dist';
+@source '../../node_modules/@wod-beta/fe-sample/dist';
 ```
 
 | Export | Holds |

@@ -1,6 +1,6 @@
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
 
-namespace WoW.Two.Sdk.Beta.Be.Sample.Greetings;
+namespace WoD.Sdk.Beta.Be.Sample.Greetings;
 
 /// <summary>Holds the error catalogue of the greetings contract.</summary>
 public static class GreetingErrors

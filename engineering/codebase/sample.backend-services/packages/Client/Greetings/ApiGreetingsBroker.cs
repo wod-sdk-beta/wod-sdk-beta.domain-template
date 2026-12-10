@@ -1,11 +1,11 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Foundation.Results;
-using WoW.Two.Sdk.Beta.Be.Sample.Greetings;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Sample.Greetings;
 
-namespace WoW.Two.Sdk.Beta.Be.Sample.Client.Greetings;
+namespace WoD.Sdk.Beta.Be.Sample.Client.Greetings;
 
 /// <summary>Integrates the running Sample service's greetings API.</summary>
 /// <remarks>An unreachable or failing service returns an <see cref="AppErrorType.ExternalUnavailable"/> failure.</remarks>

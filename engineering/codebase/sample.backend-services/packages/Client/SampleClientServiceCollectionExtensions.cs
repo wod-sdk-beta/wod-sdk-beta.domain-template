@@ -1,9 +1,9 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using WoW.Two.Sdk.Beta.Be.Sample.Client.Greetings;
-using WoW.Two.Sdk.Beta.Be.Sample.Greetings;
+using WoD.Sdk.Beta.Be.Sample.Client.Greetings;
+using WoD.Sdk.Beta.Be.Sample.Greetings;
 
-namespace WoW.Two.Sdk.Beta.Be.Sample.Client;
+namespace WoD.Sdk.Beta.Be.Sample.Client;
 
 /// <summary>Registers the Sample HTTP client (Forms 2 and 3).</summary>
 public static class SampleClientServiceCollectionExtensions

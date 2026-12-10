@@ -1,7 +1,7 @@
-using WoW.Two.Sdk.Beta.Be.Foundation.Results;
-using WoW.Two.Sdk.Beta.Be.Sample.Greetings;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Sample.Greetings;
 
-namespace WoW.Two.Sdk.Beta.Be.Sample.Module.Greetings;
+namespace WoD.Sdk.Beta.Be.Sample.Module.Greetings;
 
 /// <summary>Integrates the in-process greetings module: composes the greeting in the consumer's process.</summary>
 internal sealed class ModuleGreetingsBroker(TimeProvider time) : IGreetingsBroker

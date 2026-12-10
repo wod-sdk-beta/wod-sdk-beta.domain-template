@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Button } from '@wow-two-beta/fe/presentation/actions';
-import { Badge, BadgeVariant, Card } from '@wow-two-beta/fe/presentation/display';
+import { Button } from '@wod-beta/fe/presentation/actions';
+import { Card, InertPill, InertPillVariant } from '@wod-beta/fe/presentation/display';
 import { computed, onMounted, onScopeDispose, shallowRef } from 'vue';
 import type { GreetingModel } from '../contracts';
 import { createGreetingsClient, type GreetingsClient } from '../kit/CreateGreetingsClient';
@@ -26,10 +26,10 @@ const failure = shallowRef<string | null>(null);
 let controller: AbortController | null = null;
 
 const state = computed(() => {
-  if (pending.value) return { label: 'checking', variant: BadgeVariant.Neutral };
+  if (pending.value) return { label: 'checking', variant: InertPillVariant.Neutral };
   return greeting.value
-    ? { label: 'answering', variant: BadgeVariant.Success }
-    : { label: 'not answering', variant: BadgeVariant.Danger };
+    ? { label: 'answering', variant: InertPillVariant.Success }
+    : { label: 'not answering', variant: InertPillVariant.Danger };
 });
 const answeredAt = computed(() => greeting.value && new Date(greeting.value.greetedAtUtc).toLocaleString());
 
@@ -56,7 +56,7 @@ onScopeDispose(() => controller?.abort());
     <div class="flex flex-wrap items-center gap-3">
       <p class="font-medium">Greetings contract</p>
       <span role="status" aria-label="Greetings contract status">
-        <Badge :variant="state.variant">{{ state.label }}</Badge>
+        <InertPill :variant="state.variant">{{ state.label }}</InertPill>
       </span>
     </div>
     <p v-if="greeting" class="mt-3 text-sm text-muted-foreground">

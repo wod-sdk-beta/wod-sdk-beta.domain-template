@@ -1,7 +1,7 @@
-using WoW.Two.Sdk.Beta.Be.Foundation.Results;
-using WoW.Two.Sdk.Beta.Be.Sample.Greetings;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Sample.Greetings;
 
-namespace WoW.Two.Sdk.Beta.Be.Sample.Testing.Greetings;
+namespace WoD.Sdk.Beta.Be.Sample.Testing.Greetings;
 
 /// <summary>Integrates an in-memory stand-in for the greetings capability, for a consumer's tests.</summary>
 /// <param name="time">The clock greetings are stamped with; the system clock when omitted.</param>

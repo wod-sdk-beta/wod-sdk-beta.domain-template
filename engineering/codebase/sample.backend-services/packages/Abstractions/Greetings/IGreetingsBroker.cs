@@ -1,6 +1,6 @@
-using WoW.Two.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Foundation.Results;
 
-namespace WoW.Two.Sdk.Beta.Be.Sample.Greetings;
+namespace WoD.Sdk.Beta.Be.Sample.Greetings;
 
 /// <summary>Integrates the Sample greetings capability, in process or over the running service.</summary>
 /// <remarks>Every form implements this one contract, and one conformance suite runs against each implementation.</remarks>

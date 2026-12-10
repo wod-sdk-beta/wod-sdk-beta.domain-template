@@ -1,10 +1,10 @@
 using AwesomeAssertions;
-using WoW.Two.Sdk.Beta.Be.Foundation.Errors;
-using WoW.Two.Sdk.Beta.Be.Foundation.Results;
-using WoW.Two.Sdk.Beta.Be.Sample.Greetings;
+using WoD.Sdk.Beta.Be.Foundation.Errors;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Sample.Greetings;
 using Xunit;
 
-namespace WoW.Two.Sdk.Beta.Be.Sample.Testing.Greetings;
+namespace WoD.Sdk.Beta.Be.Sample.Testing.Greetings;
 
 /// <summary>The conformance suite of <see cref="IGreetingsBroker"/>: one set of rules every implementation passes.</summary>
 /// <remarks>Derive a test class per implementation — the module, the client against a host, a fake — and supply the

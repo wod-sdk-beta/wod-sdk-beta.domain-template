@@ -1,7 +1,7 @@
 using System.Reflection;
-using WoW.Two.Sdk.Beta.Be.Sample.Client;
-using WoW.Two.Sdk.Beta.Be.Sample.Module;
-using WoW.Two.Sdk.Beta.Be.Testing.Architecture;
+using WoD.Sdk.Beta.Be.Sample.Client;
+using WoD.Sdk.Beta.Be.Sample.Module;
+using WoD.Sdk.Beta.Be.Testing.Architecture;
 
 namespace Sample.Tests.Architecture.Naming;
 

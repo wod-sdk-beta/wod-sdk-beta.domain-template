@@ -1,6 +1,6 @@
-using WoW.Two.Sdk.Beta.Be.Sample.Greetings;
+using WoD.Sdk.Beta.Be.Sample.Greetings;
 
-namespace WoW.Two.Sdk.Beta.Be.Sample.Module.Greetings;
+namespace WoD.Sdk.Beta.Be.Sample.Module.Greetings;
 
 /// <summary>Composes greetings — the module's pure logic.</summary>
 internal static class GreetingComposer

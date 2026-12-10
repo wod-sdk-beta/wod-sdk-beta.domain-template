@@ -1,4 +1,4 @@
-namespace WoW.Two.Sdk.Beta.Be.Sample.Client;
+namespace WoD.Sdk.Beta.Be.Sample.Client;
 
 /// <summary>Holds the settings of the Sample HTTP client.</summary>
 public sealed class SampleClientOptions

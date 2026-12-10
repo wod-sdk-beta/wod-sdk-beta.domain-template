@@ -1,10 +1,10 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Time.Testing;
 using Testcontainers.PostgreSql;
-using WoW.Two.Sdk.Beta.Be.Data;
-using WoW.Two.Sdk.Beta.Be.Foundation.Results;
-using WoW.Two.Sdk.Beta.Be.Sample.Module;
-using WoW.Two.Sdk.Beta.Be.Testing.Containers.Postgres;
+using WoD.Sdk.Beta.Be.Data;
+using WoD.Sdk.Beta.Be.Foundation.Results;
+using WoD.Sdk.Beta.Be.Sample.Module;
+using WoD.Sdk.Beta.Be.Testing.Containers.Postgres;
 
 namespace Sample.Tests.Conformance.Greetings;
 

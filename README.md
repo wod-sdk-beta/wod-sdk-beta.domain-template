@@ -8,12 +8,12 @@
 
 | Artifact | Registry | Line · tag | Install |
 |---|---|---|---|
-| `WoW2.Sdk.Beta.Be.Sample.Abstractions` — the contract | nuget.org | `11.y.z-beta` · `be-v*` | `dotnet add package WoW2.Sdk.Beta.Be.Sample.Abstractions --prerelease` |
-| `WoW2.Sdk.Beta.Be.Sample.Module` — Form 1, in process | nuget.org | `11.y.z-beta` · `be-v*` | `dotnet add package WoW2.Sdk.Beta.Be.Sample.Module --prerelease` |
-| `WoW2.Sdk.Beta.Be.Sample.Client` — Forms 2 and 3, over HTTP | nuget.org | `11.y.z-beta` · `be-v*` | `dotnet add package WoW2.Sdk.Beta.Be.Sample.Client --prerelease` |
-| `WoW2.Sdk.Beta.Be.Sample.Testing` — fake and conformance suite | nuget.org | `11.y.z-beta` · `be-v*` | `dotnet add package WoW2.Sdk.Beta.Be.Sample.Testing --prerelease` |
-| `@wow-two-beta/fe-sample` — contract mirror, widget, forward, admin panels | npm | `0.0.z` · `fe-v*` | `pnpm add @wow-two-beta/fe-sample` |
-| `sample` service image | GHCR | `X.Y.Z` · `v*` | `ghcr.io/wow-two-sdk-beta/{{REPO_NAME}}/sample`, deployed by Wheelhouse |
+| `WoD.Sdk.Beta.Be.Sample.Abstractions` — the contract | nuget.org | `11.y.z-beta` · `be-v*` | `dotnet add package WoD.Sdk.Beta.Be.Sample.Abstractions --prerelease` |
+| `WoD.Sdk.Beta.Be.Sample.Module` — Form 1, in process | nuget.org | `11.y.z-beta` · `be-v*` | `dotnet add package WoD.Sdk.Beta.Be.Sample.Module --prerelease` |
+| `WoD.Sdk.Beta.Be.Sample.Client` — Forms 2 and 3, over HTTP | nuget.org | `11.y.z-beta` · `be-v*` | `dotnet add package WoD.Sdk.Beta.Be.Sample.Client --prerelease` |
+| `WoD.Sdk.Beta.Be.Sample.Testing` — fake and conformance suite | nuget.org | `11.y.z-beta` · `be-v*` | `dotnet add package WoD.Sdk.Beta.Be.Sample.Testing --prerelease` |
+| `@wod-beta/fe-sample` — contract mirror, widget, forward, admin panels | npm | `0.0.z` · `fe-v*` | `pnpm add @wod-beta/fe-sample` |
+| `sample` service image | GHCR | `X.Y.Z` · `v*` | `ghcr.io/wod-sdk-beta/{{REPO_NAME}}/sample`, deployed by Wheelhouse |
 
 A product pins the family with one `SampleSdkVersion` property beside `BackendSdkVersion`.
 
@@ -72,4 +72,4 @@ bash engineering/scripts/test-next-version.sh
 - Contract: `engineering/architecture/contract.md` · packages: `engineering/architecture/package-registry.md`
 - Releases: `engineering/scripts/scripts.md` · deployment: `engineering/deployment/deployment.md`
 - Plan: `engineering/planning/backlog.md` · active version: newest `engineering/planning/version-track/v{X.Y}/`
-- Conventions: `wow-two-ws/conventions/development/repo/structure/domain-structure.md`
+- Conventions: `wod-ws/conventions/development/repo/structure/domain-structure.md`

@@ -3,7 +3,7 @@
 *Last updated: {{YYYY-MM-DD}}*
 
 > The capability's definition: what it does, for whom, in which forms. State and decisions: `context.md`; one spec per
-> feature group in `features/`. Rules: wow-two-ws/conventions/development/capability-forms.md.
+> feature group in `features/`. Rules: wod-ws/conventions/development/capability-forms.md.
 
 ## Problem
 
@@ -13,7 +13,7 @@
 
 | Form | Ships | Named consumer | State |
 |---|---|---|---|
-| 1 · library | `WoW2.Sdk.Beta.Be.Sample.Module` | {{product}} | {{planned}} |
+| 1 · library | `WoD.Sdk.Beta.Be.Sample.Module` | {{product}} | {{planned}} |
 | 2 · self-hosted service | `…Sample.Client` + the `sample` image | {{product}} | {{planned}} |
 | 3 · provided service | `…Sample.Client` | {{product}} | {{planned}} |
 
@@ -23,7 +23,7 @@
 
 ## Phases
 
-{{P1, P2 … each a version-track entry; the cross-capability order stays in wow-two-ws/docs/platform-apps.md.}}
+{{P1, P2 … each a version-track entry; the cross-capability order stays in wod-ws/docs/platform-apps.md.}}
 
 ## Sources
 

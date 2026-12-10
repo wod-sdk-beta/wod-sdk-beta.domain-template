@@ -1,5 +1,5 @@
 using Sample.Api.Configurations;
-using WoW.Two.Sdk.Beta.Be.Data;
+using WoD.Sdk.Beta.Be.Data;
 
 // Build and configure the host.
 var builder = WebApplication.CreateBuilder(args);

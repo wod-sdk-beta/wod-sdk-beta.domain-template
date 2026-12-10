@@ -1,4 +1,4 @@
-namespace WoW.Two.Sdk.Beta.Be.Sample.Client.Greetings;
+namespace WoD.Sdk.Beta.Be.Sample.Client.Greetings;
 
 /// <summary>Represents the parts of the service's problem response the client reads.</summary>
 /// <param name="Detail">The problem's detail text.</param>

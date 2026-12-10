@@ -11,8 +11,7 @@ poll=${3:-15}
 root=$(git rev-parse --show-toplevel)
 pending=()
 for project in "$root"/engineering/codebase/*.backend-services/packages/*/*.csproj; do
-  assembly=$(basename "$project" .csproj)
-  pending+=("$(tr '[:upper:]' '[:lower:]' <<< "${assembly/WoW.Two.Sdk./WoW2.Sdk.}")")
+  pending+=("$(basename "$project" .csproj | tr '[:upper:]' '[:lower:]')")
 done
 deadline=$((SECONDS + timeout))
 

@@ -33,18 +33,18 @@ cat > "$consumer/Consumer.csproj" <<XML
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="WoW2.Sdk.Beta.Be.Sample.Module" Version="$version" />
-    <PackageReference Include="WoW2.Sdk.Beta.Be.Sample.Client" Version="$version" />
-    <PackageReference Include="WoW2.Sdk.Beta.Be.Sample.Testing" Version="$version" />
+    <PackageReference Include="WoD.Sdk.Beta.Be.Sample.Module" Version="$version" />
+    <PackageReference Include="WoD.Sdk.Beta.Be.Sample.Client" Version="$version" />
+    <PackageReference Include="WoD.Sdk.Beta.Be.Sample.Testing" Version="$version" />
   </ItemGroup>
 </Project>
 XML
 
 cat > "$consumer/Program.cs" <<CS
 using Microsoft.Extensions.DependencyInjection;
-using WoW.Two.Sdk.Beta.Be.Sample.Client;
-using WoW.Two.Sdk.Beta.Be.Sample.Module;
-using WoW.Two.Sdk.Beta.Be.Sample.Testing.Greetings;
+using WoD.Sdk.Beta.Be.Sample.Client;
+using WoD.Sdk.Beta.Be.Sample.Module;
+using WoD.Sdk.Beta.Be.Sample.Testing.Greetings;
 
 var formOne = new ServiceCollection();
 formOne.AddSample().Configure(options => options.ConnectionString = "Host=localhost;Database=sample");

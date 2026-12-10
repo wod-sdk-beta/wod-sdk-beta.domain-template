@@ -1,4 +1,4 @@
-namespace WoW.Two.Sdk.Beta.Be.Sample.Module;
+namespace WoD.Sdk.Beta.Be.Sample.Module;
 
 /// <summary>Holds the settings of the in-process Sample module.</summary>
 public sealed class SampleModuleOptions

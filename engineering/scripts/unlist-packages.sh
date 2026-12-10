@@ -19,8 +19,7 @@ if [ "$#" -eq 1 ] && [[ "$1" =~ $version_pattern ]]; then
   root=$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)
   shopt -s nullglob
   for project in "$root"/engineering/codebase/*.backend-services/packages/*/*.csproj; do
-    assembly=$(basename "$project" .csproj)
-    targets+=("${assembly/WoW.Two.Sdk./WoW2.Sdk.}@$1")
+    targets+=("$(basename "$project" .csproj)@$1")
   done
   [ "${#targets[@]}" -gt 0 ] || { echo "::error::no packages/*/*.csproj under $root" >&2; exit 2; }
 else

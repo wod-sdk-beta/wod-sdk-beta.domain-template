@@ -1,4 +1,4 @@
-# WoW2.Sdk.Beta.Be.Sample.Testing
+# WoD.Sdk.Beta.Be.Sample.Testing
 
 The Sample test kit:
 
@@ -7,5 +7,5 @@ The Sample test kit:
   rule of the contract runs against that implementation.
 
 ```bash
-dotnet add package WoW2.Sdk.Beta.Be.Sample.Testing --prerelease
+dotnet add package WoD.Sdk.Beta.Be.Sample.Testing --prerelease
 ```

@@ -1,5 +1,5 @@
 using AwesomeAssertions;
-using WoW.Two.Sdk.Beta.Be.Sample.Module.Greetings;
+using WoD.Sdk.Beta.Be.Sample.Module.Greetings;
 
 namespace Sample.Tests.Unit.Greetings;
 

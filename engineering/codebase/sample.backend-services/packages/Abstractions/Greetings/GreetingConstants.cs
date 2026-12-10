@@ -1,4 +1,4 @@
-namespace WoW.Two.Sdk.Beta.Be.Sample.Greetings;
+namespace WoD.Sdk.Beta.Be.Sample.Greetings;
 
 /// <summary>Holds the limits of the greetings contract.</summary>
 public static class GreetingConstants

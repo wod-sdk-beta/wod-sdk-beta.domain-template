@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { Button } from '@wow-two-beta/fe/presentation/actions';
-import { Badge, Card } from '@wow-two-beta/fe/presentation/display';
-import { GreetingsStatusPanel } from '@wow-two-beta/fe-sample/admin';
-import { GreetingWidget, forwardToHostedGreeting } from '@wow-two-beta/fe-sample/kit';
+import { Button } from '@wod-beta/fe/presentation/actions';
+import { Card, InertPill } from '@wod-beta/fe/presentation/display';
+import { GreetingsStatusPanel } from '@wod-beta/fe-sample/admin';
+import { GreetingWidget, forwardToHostedGreeting } from '@wod-beta/fe-sample/kit';
 import { useSystemStatus } from '../../../application/system/UseSystemStatus';
 
 /**
@@ -28,10 +28,10 @@ function forward() {
     <header class="flex flex-wrap items-center gap-3">
       <h1 class="text-3xl font-semibold">Sample console</h1>
       <div class="contents" aria-label="App version">
-        <Badge>app {{ appVersion }}</Badge>
+        <InertPill>app {{ appVersion }}</InertPill>
       </div>
       <div v-if="status" class="contents" aria-label="API version">
-        <Badge>api {{ status.version }}</Badge>
+        <InertPill>api {{ status.version }}</InertPill>
       </div>
     </header>
 

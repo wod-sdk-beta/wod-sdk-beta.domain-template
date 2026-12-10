@@ -1,9 +1,9 @@
 <Solution>
   <Folder Name="/Packages/">
-    <Project Path="packages/Abstractions/WoW.Two.Sdk.Beta.Be.Sample.Abstractions.csproj" />
-    <Project Path="packages/Client/WoW.Two.Sdk.Beta.Be.Sample.Client.csproj" />
-    <Project Path="packages/Module/WoW.Two.Sdk.Beta.Be.Sample.Module.csproj" />
-    <Project Path="packages/Testing/WoW.Two.Sdk.Beta.Be.Sample.Testing.csproj" />
+    <Project Path="packages/Abstractions/WoD.Sdk.Beta.Be.Sample.Abstractions.csproj" />
+    <Project Path="packages/Client/WoD.Sdk.Beta.Be.Sample.Client.csproj" />
+    <Project Path="packages/Module/WoD.Sdk.Beta.Be.Sample.Module.csproj" />
+    <Project Path="packages/Testing/WoD.Sdk.Beta.Be.Sample.Testing.csproj" />
   </Folder>
   <Folder Name="/Services/">
     <Project Path="service/Sample.Api/Sample.Api.csproj" />

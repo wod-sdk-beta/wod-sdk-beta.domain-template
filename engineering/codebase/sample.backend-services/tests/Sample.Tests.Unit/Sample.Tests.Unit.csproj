@@ -13,8 +13,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\packages\Module\WoW.Two.Sdk.Beta.Be.Sample.Module.csproj" />
-    <ProjectReference Include="..\..\packages\Client\WoW.Two.Sdk.Beta.Be.Sample.Client.csproj" />
+    <ProjectReference Include="..\..\packages\Module\WoD.Sdk.Beta.Be.Sample.Module.csproj" />
+    <ProjectReference Include="..\..\packages\Client\WoD.Sdk.Beta.Be.Sample.Client.csproj" />
   </ItemGroup>
 
   <ItemGroup>

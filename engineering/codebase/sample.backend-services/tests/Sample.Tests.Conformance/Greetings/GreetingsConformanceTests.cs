@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
-using WoW.Two.Sdk.Beta.Be.Sample.Greetings;
-using WoW.Two.Sdk.Beta.Be.Sample.Testing.Greetings;
+using WoD.Sdk.Beta.Be.Sample.Greetings;
+using WoD.Sdk.Beta.Be.Sample.Testing.Greetings;
 
 namespace Sample.Tests.Conformance.Greetings;
 

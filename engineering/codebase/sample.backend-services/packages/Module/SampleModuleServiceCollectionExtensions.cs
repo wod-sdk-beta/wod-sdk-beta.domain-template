@@ -3,15 +3,15 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using Npgsql;
-using WoW.Two.Sdk.Beta.Be.Data.Abstractions;
-using WoW.Two.Sdk.Beta.Be.Data.EntityFrameworkCore;
-using WoW.Two.Sdk.Beta.Be.Data.Migrations.Bespoke;
-using WoW.Two.Sdk.Beta.Be.Observability.HealthChecks;
-using WoW.Two.Sdk.Beta.Be.Sample.Greetings;
-using WoW.Two.Sdk.Beta.Be.Sample.Module.Greetings;
-using WoW.Two.Sdk.Beta.Be.Sample.Module.Persistence;
+using WoD.Sdk.Beta.Be.Data.Abstractions;
+using WoD.Sdk.Beta.Be.Data.EntityFrameworkCore;
+using WoD.Sdk.Beta.Be.Data.Migrations.Bespoke;
+using WoD.Sdk.Beta.Be.Observability.HealthChecks;
+using WoD.Sdk.Beta.Be.Sample.Greetings;
+using WoD.Sdk.Beta.Be.Sample.Module.Greetings;
+using WoD.Sdk.Beta.Be.Sample.Module.Persistence;
 
-namespace WoW.Two.Sdk.Beta.Be.Sample.Module;
+namespace WoD.Sdk.Beta.Be.Sample.Module;
 
 /// <summary>Registers the in-process Sample module (Form 1).</summary>
 public static class SampleModuleServiceCollectionExtensions

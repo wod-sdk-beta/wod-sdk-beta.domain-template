@@ -1,4 +1,4 @@
-namespace WoW.Two.Sdk.Beta.Be.Sample.Greetings;
+namespace WoD.Sdk.Beta.Be.Sample.Greetings;
 
 /// <summary>Represents a greeting the capability served.</summary>
 public sealed record GreetingModel

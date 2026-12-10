@@ -1,8 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
-using WoW.Two.Sdk.Beta.Be.Sample.Module;
-using WoW.Two.Sdk.Beta.Be.Sample.Module.Persistence;
-using WoW.Two.Sdk.Beta.Be.Testing.Data.Migrations;
-using WoW.Two.Sdk.Beta.Be.Testing.Data.Migrations.Lint;
+using WoD.Sdk.Beta.Be.Sample.Module;
+using WoD.Sdk.Beta.Be.Sample.Module.Persistence;
+using WoD.Sdk.Beta.Be.Testing.Data.Migrations;
+using WoD.Sdk.Beta.Be.Testing.Data.Migrations.Lint;
 
 namespace Sample.Tests.Migrations;
 

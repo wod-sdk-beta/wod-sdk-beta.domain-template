@@ -5,7 +5,7 @@ The code lives in `sample.backend-services/` (.NET) and `sample.frontend-service
 ## Backend
 
 - `Sample.BackendServices.slnx` groups `Packages/`, `Services/` and `Tests/`.
-- `packages/` holds the NuGet family `WoW2.Sdk.Beta.Be.Sample.*`: `Abstractions` (the contract), `Module` (Form 1,
+- `packages/` holds the NuGet family `WoD.Sdk.Beta.Be.Sample.*`: `Abstractions` (the contract), `Module` (Form 1,
   with `Migrations/NNN-name/{Apply,Rollback}.sql`, the named PostgreSQL set `sample` in schema `sample`; its
   `001-baseline` creates no table, so a domain's first table is `002-…`), `Client` (Forms 2/3) and `Testing` (fake +
   conformance suite).
@@ -23,8 +23,8 @@ The code lives in `sample.backend-services/` (.NET) and `sample.frontend-service
 
 ## Frontend
 
-A pnpm workspace: `packages/fe-sample` (`@wow-two-beta/fe-sample`, published: `./contracts`, `./kit`, `./admin`) and
+A pnpm workspace: `packages/fe-sample` (`@wod-beta/fe-sample`, published: `./contracts`, `./kit`, `./admin`) and
 `apps/web` (hosted pages and the console that composes `./admin`, private). `scripts/deploy.mjs` copies
 `apps/web/dist/` to `sample.backend-services/service/Sample.Api/wwwroot/`.
 
-Rules: wow-two-ws/conventions/development/repo/structure/domain-structure.md
+Rules: wod-ws/conventions/development/repo/structure/domain-structure.md

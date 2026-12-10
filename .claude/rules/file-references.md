@@ -47,5 +47,5 @@
 ### `codebase/sample.frontend-services/`
 | Project | What it is |
 |---|---|
-| `packages/fe-sample` | `@wow-two-beta/fe-sample`: `./contracts` mirror, `./kit` (`GreetingWidget`, forward to the hosted page), `./admin` (`GreetingsStatusPanel`) |
+| `packages/fe-sample` | `@wod-beta/fe-sample`: `./contracts` mirror, `./kit` (`GreetingWidget`, forward to the hosted page), `./admin` (`GreetingsStatusPanel`) |
 | `apps/web` | hosted pages (`/greet`) and the console (`/`, composing `./admin`), served by `Sample.Api` |

@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
-using WoW.Two.Sdk.Beta.Be.Sample.Greetings;
-using WoW.Two.Sdk.Beta.Be.Web.Contracts;
-using WoW.Two.Sdk.Beta.Be.Web.ExceptionHandling.Extensions;
+using WoD.Sdk.Beta.Be.Sample.Greetings;
+using WoD.Sdk.Beta.Be.Web.Contracts;
+using WoD.Sdk.Beta.Be.Web.ExceptionHandling.Extensions;
 
 namespace Sample.Api.Greetings.Controllers;
 
