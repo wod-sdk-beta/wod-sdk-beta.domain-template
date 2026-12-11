@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { Button } from '@wod-beta/fe/presentation/actions';
-import { Card, InertPill } from '@wod-beta/fe/presentation/display';
-import { GreetingsStatusPanel } from '@wod-beta/fe-sample/admin';
-import { GreetingWidget, forwardToHostedGreeting } from '@wod-beta/fe-sample/kit';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { Card, InertPill } from '@wod-sdk-beta/fe/presentation/display';
+import { GreetingsStatusPanel } from '@wod-sdk-beta/fe-sample/admin';
+import { GreetingWidget, forwardToHostedGreeting } from '@wod-sdk-beta/fe-sample/kit';
 import { useSystemStatus } from '../../../application/system/UseSystemStatus';
 
 /**

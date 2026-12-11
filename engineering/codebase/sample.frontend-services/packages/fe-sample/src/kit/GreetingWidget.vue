@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Button } from '@wod-beta/fe/presentation/actions';
-import { Card } from '@wod-beta/fe/presentation/display';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { Card } from '@wod-sdk-beta/fe/presentation/display';
 import { onScopeDispose, shallowRef } from 'vue';
 import { GreetingConstants, type GreetingModel } from '../contracts';
 import { createGreetingsClient, type GreetingsClient } from './CreateGreetingsClient';

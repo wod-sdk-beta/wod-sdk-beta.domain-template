@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Button } from '@wod-beta/fe/presentation/actions';
-import { Card, InertPill, InertPillVariant } from '@wod-beta/fe/presentation/display';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { Card, InertPill, InertPillVariant } from '@wod-sdk-beta/fe/presentation/display';
 import { computed, onMounted, onScopeDispose, shallowRef } from 'vue';
 import type { GreetingModel } from '../contracts';
 import { createGreetingsClient, type GreetingsClient } from '../kit/CreateGreetingsClient';

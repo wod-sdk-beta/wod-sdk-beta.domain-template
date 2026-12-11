@@ -23,7 +23,7 @@ The code lives in `sample.backend-services/` (.NET) and `sample.frontend-service
 
 ## Frontend
 
-A pnpm workspace: `packages/fe-sample` (`@wod-beta/fe-sample`, published: `./contracts`, `./kit`, `./admin`) and
+A pnpm workspace: `packages/fe-sample` (`@wod-sdk-beta/fe-sample`, published to GitHub Packages: `./contracts`, `./kit`, `./admin`) and
 `apps/web` (hosted pages and the console that composes `./admin`, private). `scripts/deploy.mjs` copies
 `apps/web/dist/` to `sample.backend-services/service/Sample.Api/wwwroot/`.
 

@@ -1,5 +1,5 @@
-import { createAppRouter, lazyPage, lazyRoute, RouterHistoryMode, type RouteConfig } from '@wod-beta/fe/router';
-import { GreetingRouteConstants } from '@wod-beta/fe-sample/contracts';
+import { createAppRouter, lazyPage, lazyRoute, RouterHistoryMode, type RouteConfig } from '@wod-sdk-beta/fe/router';
+import { GreetingRouteConstants } from '@wod-sdk-beta/fe-sample/contracts';
 import { readHostedGreetingRequest } from '../../application/greetings/ReadHostedGreetingRequest';
 
 /** Holds the route table: the console at the root, then one route per hosted page a consumer forwards to. */

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { GreetingWidget } from '@wod-beta/fe-sample/kit';
+import { GreetingWidget } from '@wod-sdk-beta/fe-sample/kit';
 import type { HostedGreetingRequest } from '../../../domain/greetings/HostedGreetingRequest';
 
 /** Renders the hosted greeting page an app forwards to, and the way back to that app. */

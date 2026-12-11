@@ -5,9 +5,9 @@ Defer to `wod-ws/conventions/development/frontend/`.
 ## Workspace
 
 - Frontend root: `engineering/codebase/sample.frontend-services/`; Node `24.11.0` from `.nvmrc`, `pnpm@10.33.2`.
-- `packages/fe-sample` is `@wod-beta/fe-sample`, published to npm: `./contracts` (the TypeScript mirror of the be
+- `packages/fe-sample` is `@wod-sdk-beta/fe-sample`, published to GitHub Packages: `./contracts` (the TypeScript mirror of the be
   contract), `./kit` (`GreetingWidget`, `createGreetingsClient`, `forwardToHostedGreeting`) and `./admin`
-  (`GreetingsStatusPanel`, the management screens). It peers `@wod-beta/fe` at `>=0.0.n <0.1.0`, `n` the pinned
+  (`GreetingsStatusPanel`, the management screens). It peers `@wod-sdk-beta/fe` at `>=0.0.n <0.1.0`, `n` the pinned
   version; `check:package` enforces it and fails when one of the three exports is missing.
 - `apps/web` is `@sample/web`, private: the hosted pages (`/greet`) and the console (`/`). It takes `fe-sample` by
   `workspace:*`, through its `exports` only — the way a product would; the package never imports `apps/`.
@@ -35,4 +35,5 @@ pnpm lint && pnpm test && pnpm build && pnpm check:package
 
 `pnpm build` builds `fe-sample`, then `apps/web/dist/`; `pnpm deploy` copies it into the service's `wwwroot/`, and a
 backend build runs it too (`BuildSpa`). `publish-packages.yml` publishes `fe-sample` alone, at the version its
-`fe-v*` tags and npm give.
+`fe-v*` tags and GitHub Packages give. The workspace's `.npmrc` reads `@wod-sdk-beta/*` from GitHub Packages with
+`WOD_PACKAGES_TOKEN`: export it before `pnpm install` (CLAUDE.md).

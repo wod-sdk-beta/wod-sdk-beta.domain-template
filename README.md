@@ -8,14 +8,17 @@
 
 | Artifact | Registry | Line · tag | Install |
 |---|---|---|---|
-| `WoD.Sdk.Beta.Be.Sample.Abstractions` — the contract | nuget.org | `11.y.z-beta` · `be-v*` | `dotnet add package WoD.Sdk.Beta.Be.Sample.Abstractions --prerelease` |
-| `WoD.Sdk.Beta.Be.Sample.Module` — Form 1, in process | nuget.org | `11.y.z-beta` · `be-v*` | `dotnet add package WoD.Sdk.Beta.Be.Sample.Module --prerelease` |
-| `WoD.Sdk.Beta.Be.Sample.Client` — Forms 2 and 3, over HTTP | nuget.org | `11.y.z-beta` · `be-v*` | `dotnet add package WoD.Sdk.Beta.Be.Sample.Client --prerelease` |
-| `WoD.Sdk.Beta.Be.Sample.Testing` — fake and conformance suite | nuget.org | `11.y.z-beta` · `be-v*` | `dotnet add package WoD.Sdk.Beta.Be.Sample.Testing --prerelease` |
-| `@wod-beta/fe-sample` — contract mirror, widget, forward, admin panels | npm | `0.0.z` · `fe-v*` | `pnpm add @wod-beta/fe-sample` |
+| `WoD.Sdk.Beta.Be.Sample.Abstractions` — the contract | GitHub Packages | `11.y.z-beta` · `be-v*` | `dotnet add package WoD.Sdk.Beta.Be.Sample.Abstractions --prerelease` |
+| `WoD.Sdk.Beta.Be.Sample.Module` — Form 1, in process | GitHub Packages | `11.y.z-beta` · `be-v*` | `dotnet add package WoD.Sdk.Beta.Be.Sample.Module --prerelease` |
+| `WoD.Sdk.Beta.Be.Sample.Client` — Forms 2 and 3, over HTTP | GitHub Packages | `11.y.z-beta` · `be-v*` | `dotnet add package WoD.Sdk.Beta.Be.Sample.Client --prerelease` |
+| `WoD.Sdk.Beta.Be.Sample.Testing` — fake and conformance suite | GitHub Packages | `11.y.z-beta` · `be-v*` | `dotnet add package WoD.Sdk.Beta.Be.Sample.Testing --prerelease` |
+| `@wod-sdk-beta/fe-sample` — contract mirror, widget, forward, admin panels | GitHub Packages (npm) | `0.0.z` · `fe-v*` | `pnpm add @wod-sdk-beta/fe-sample` |
 | `sample` service image | GHCR | `X.Y.Z` · `v*` | `ghcr.io/wod-sdk-beta/{{REPO_NAME}}/sample`, deployed by Wheelhouse |
 
-A product pins the family with one `SampleSdkVersion` property beside `BackendSdkVersion`.
+A product pins the family with one `SampleSdkVersion` property beside `BackendSdkVersion`. Both feeds need a `read:packages`
+token to read: map `@wod-sdk-beta:registry=https://npm.pkg.github.com` in `.npmrc` and the `wod-sdk-beta` source
+(`https://nuget.pkg.github.com/wod-sdk-beta/index.json`) in `NuGet.config`, as this repository does. The NuGet family
+is mirrored to nuget.org.
 
 ## Forms
 

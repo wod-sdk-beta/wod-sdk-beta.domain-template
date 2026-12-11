@@ -11,4 +11,4 @@
 | `WoD.Sdk.Beta.Be.Sample.Module` | forms | Abstractions, core | none | 1 | {{products}}, `service/Sample.Api` |
 | `WoD.Sdk.Beta.Be.Sample.Client` | forms | Abstractions, core | none | 2, 3 | {{products}} |
 | `WoD.Sdk.Beta.Be.Sample.Testing` | test kit | Abstractions, `WoD.Sdk.Beta.Be.Testing` | xunit (via be Testing) | all | test projects |
-| `@wod-beta/fe-sample` | fe | peers `@wod-beta/fe` `>=0.0.n <0.1.0`, `vue` | none | all | {{frontends}}, `apps/web` |
+| `@wod-sdk-beta/fe-sample` | fe | peers `@wod-sdk-beta/fe` `>=0.0.n <0.1.0`, `vue` | none | all | {{frontends}}, `apps/web` |

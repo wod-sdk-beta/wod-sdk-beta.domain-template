@@ -1,4 +1,4 @@
-# @wod-beta/fe-sample
+# @wod-sdk-beta/fe-sample
 
 The Sample domain's UI, in two modes, plus the management screens a console composes:
 
@@ -10,19 +10,26 @@ The Sample domain's UI, in two modes, plus the management screens a console comp
   service's own console composes it; a central console or a product's admin page imports the same export.
 
 ```bash
-pnpm add @wod-beta/fe-sample @wod-beta/fe vue
+pnpm add @wod-sdk-beta/fe-sample @wod-sdk-beta/fe vue
+```
+
+The package lives on GitHub Packages, which reads need a `read:packages` token for. In the consumer's `.npmrc`:
+
+```ini
+@wod-sdk-beta:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${WOD_PACKAGES_TOKEN}
 ```
 
 ```ts
-import { GreetingWidget, createGreetingsClient, forwardToHostedGreeting } from '@wod-beta/fe-sample/kit';
-import { GreetingRouteConstants, type GreetingModel } from '@wod-beta/fe-sample/contracts';
-import { GreetingsStatusPanel } from '@wod-beta/fe-sample/admin';
+import { GreetingWidget, createGreetingsClient, forwardToHostedGreeting } from '@wod-sdk-beta/fe-sample/kit';
+import { GreetingRouteConstants, type GreetingModel } from '@wod-sdk-beta/fe-sample/contracts';
+import { GreetingsStatusPanel } from '@wod-sdk-beta/fe-sample/admin';
 ```
 
 The widget and the panels are styled with Tailwind utilities on the fe sdk theme; add the package to the consumer's Tailwind sources:
 
 ```css
-@source '../../node_modules/@wod-beta/fe-sample/dist';
+@source '../../node_modules/@wod-sdk-beta/fe-sample/dist';
 ```
 
 | Export | Holds |
