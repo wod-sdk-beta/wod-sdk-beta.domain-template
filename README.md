@@ -18,8 +18,8 @@
 
 A product pins the family with one `SampleSdkVersion` property beside `BackendSdkVersion`. Both feeds need a `read:packages`
 token to read: map `@wod-sdk-beta:registry=https://npm.pkg.github.com` in `.npmrc` and the `wod-sdk-beta` source
-(`https://nuget.pkg.github.com/wod-sdk-beta/index.json`) in `NuGet.config`, as this repository does. The NuGet family
-is mirrored to nuget.org.
+(`https://nuget.pkg.github.com/wod-sdk-beta/index.json`) in `NuGet.config`, as this repository does. GitHub Packages is the only
+registry while the packages are prototypes.
 
 ## Forms
 
