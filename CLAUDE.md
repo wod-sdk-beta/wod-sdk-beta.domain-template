@@ -19,14 +19,15 @@ engineering/             ← the HOW
 ├── deployment/          ← deploy.yml · Dockerfile · docker-compose.yml · deployment.md
 ├── research/ · scripts/ ← analyses · release helpers publish-packages.yml calls
 └── codebase/            ← THE CODE — only place code lives
-    ├── sample.backend-services/    ← Sample.BackendServices.slnx: packages/{Abstractions,Module,Client,Testing} · service/Sample.Api · tests/Sample.Tests.*
+    ├── sample.backend-services/    ← Sample.BackendServices.slnx: packages/{Domain,Abstractions,Module,Client,Testing} · service/Sample.Api · tests/Sample.Tests.*
     └── sample.frontend-services/   ← pnpm workspace: packages/fe-sample (npm: contracts · kit · admin) · apps/web (hosted pages + console)
 ```
 
 ## Rules
 
 - Shape: wod-ws/conventions/development/repo/structure/domain-structure.md; repo-specific deltas only in `engineering/development/`.
-- The contract lives in `packages/Abstractions`; Module (Form 1) and Client (Forms 2/3) implement it, and
+- The shared entities, value objects and business enums live in `packages/Domain` (the kernel only; the first entity comes
+  with the first table migration); the contract lives in `packages/Abstractions`; Module (Form 1) and Client (Forms 2/3) implement it, and
   `Sample.Tests.Conformance` runs the one suite (`GreetingsBrokerConformance`, in `packages/Testing`) against both.
 - A package references only what its layer row allows; the service takes the packages by `ProjectReference` and adds
   only hosting, the HTTP mirror of the contract and the hosted pages.

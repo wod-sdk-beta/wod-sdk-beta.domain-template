@@ -8,7 +8,8 @@
     Architecture tier, required in every backend repo (architecture-tests.md) — zero I/O: it reads assemblies and the EF
     model, never a database, network or container (no Docker). The kit's naming bases (EntityNamingTestBase,
     MappedEntityNamingTestBase) are subclassed in Naming/ over the packages' assemblies and the module's context; the
-    context is built on a provider pointed at a host that does not exist, so building the model never connects.
+    context is built on a provider pointed at a host that does not exist, so building the model never connects. Layers/
+    holds the repo's own layer graph, read from the packages' assembly references.
   -->
   <ItemGroup>
     <PackageReference Include="WoD.Sdk.Beta.Be.Testing.Data" />
@@ -19,6 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\packages\Domain\WoD.Sdk.Beta.Be.Sample.Domain.csproj" />
     <ProjectReference Include="..\..\packages\Abstractions\WoD.Sdk.Beta.Be.Sample.Abstractions.csproj" />
     <ProjectReference Include="..\..\packages\Module\WoD.Sdk.Beta.Be.Sample.Module.csproj" />
     <ProjectReference Include="..\..\packages\Client\WoD.Sdk.Beta.Be.Sample.Client.csproj" />

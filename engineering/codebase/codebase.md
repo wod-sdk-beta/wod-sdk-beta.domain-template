@@ -5,7 +5,8 @@ The code lives in `sample.backend-services/` (.NET) and `sample.frontend-service
 ## Backend
 
 - `Sample.BackendServices.slnx` groups `Packages/`, `Services/` and `Tests/`.
-- `packages/` holds the NuGet family `WoD.Sdk.Beta.Be.Sample.*`: `Abstractions` (the contract), `Module` (Form 1,
+- `packages/` holds the NuGet family `WoD.Sdk.Beta.Be.Sample.*`: `Domain` (shared entities, value objects and business enums; none until a domain's first table), `Abstractions` (the
+  contract), `Module` (Form 1,
   with `Migrations/NNN-name/{Apply,Rollback}.sql`, the named PostgreSQL set `sample` in schema `sample`; its
   `001-baseline` creates no table, so a domain's first table is `002-…`), `Client` (Forms 2/3) and `Testing` (fake +
   conformance suite).

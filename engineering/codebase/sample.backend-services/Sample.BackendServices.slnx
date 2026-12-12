@@ -2,6 +2,7 @@
   <Folder Name="/Packages/">
     <Project Path="packages/Abstractions/WoD.Sdk.Beta.Be.Sample.Abstractions.csproj" />
     <Project Path="packages/Client/WoD.Sdk.Beta.Be.Sample.Client.csproj" />
+    <Project Path="packages/Domain/WoD.Sdk.Beta.Be.Sample.Domain.csproj" />
     <Project Path="packages/Module/WoD.Sdk.Beta.Be.Sample.Module.csproj" />
     <Project Path="packages/Testing/WoD.Sdk.Beta.Be.Sample.Testing.csproj" />
   </Folder>

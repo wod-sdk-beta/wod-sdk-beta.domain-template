@@ -1,9 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    The Sample contract: the Greetings broker, its model, constants and error catalogue. It references the kernel
-    WoD.Sdk.Beta.Be.Abstractions only (Result, AppError, IEvent) — no core, no framework reference, no third-party
-    package — and holds no options binding, DI registration or I/O.
+    The Sample contract: the Greetings broker, its model, constants and error catalogue. It references the Sample
+    domain layer WoD.Sdk.Beta.Be.Sample.Domain and the kernel WoD.Sdk.Beta.Be.Abstractions (Result, AppError, IEvent)
+    only — no core, no framework reference, no third-party package — and holds no options binding, DI registration
+    or I/O.
   -->
   <PropertyGroup>
     <RootNamespace>WoD.Sdk.Beta.Be.Sample</RootNamespace>
@@ -12,6 +13,10 @@
 
   <ItemGroup>
     <PackageReference Include="WoD.Sdk.Beta.Be.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Domain\WoD.Sdk.Beta.Be.Sample.Domain.csproj" />
   </ItemGroup>
 
 </Project>

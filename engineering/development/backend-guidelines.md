@@ -7,6 +7,8 @@ wod-ws/conventions/development/repo/structure/domain-structure.md. Repo deltas:
   by path in `Directory.Build.props`). `service/` and `tests/` are not packable.
 - A new package is a `packages/{Layer}/WoD.Sdk.Beta.Be.Sample.{Layer}.csproj`; its file name is its package id, its
   namespaces root at `WoD.Sdk.Beta.Be.Sample`, and its row joins `engineering/architecture/package-registry.md`.
+- `Domain` holds the shared entities, value objects and business enums and references the kernel only; the template ships
+  none, so a domain's first entity arrives with its first table migration. The contract (`Abstractions`) references it.
 - The contract (`Abstractions`) holds no DI registration, options binding or I/O; a new broker member gets a
   conformance case in `packages/Testing` that every implementation passes.
 - Store: PostgreSQL through `DatabaseSettings:ConnectionString` (`DB_CONNECTION` wins). The module owns the named set
@@ -18,4 +20,6 @@ wod-ws/conventions/development/repo/structure/domain-structure.md. Repo deltas:
 - `dotnet test Sample.BackendServices.slnx` runs every tier; the backend build needs Node and pnpm for the pages, and
   every tier but unit and architecture needs Docker.
 - `tests/Sample.Tests.Architecture` is the required architecture tier, free of I/O: entity naming (`*Entity`, singular) over
-  the packages' assemblies and the module's `SampleDbContext`. A new package holding entities joins `EntityNamingTests`.
+  the packages' assemblies and the module's `SampleDbContext`, plus the layer rule `Layers/DomainReferenceTests` (Domain
+  references the BCL and the kernel only). A new package holding entities joins `EntityNamingTests`; `Domain` joins it
+  with its first entity.

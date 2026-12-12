@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The Sample domain layer: the entities, value objects and business enums the contract and the forms share. It
+    references the kernel WoD.Sdk.Beta.Be.Abstractions only — no core, no framework reference, no third-party
+    package — and holds no options binding, DI registration or I/O. The template ships no entity: a domain's first
+    one arrives with its first table migration.
+  -->
+  <PropertyGroup>
+    <RootNamespace>WoD.Sdk.Beta.Be.Sample</RootNamespace>
+    <Description>Sample domain layer: the entities, value objects and business enums the contract and the forms share.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WoD.Sdk.Beta.Be.Abstractions" />
+  </ItemGroup>
+
+</Project>

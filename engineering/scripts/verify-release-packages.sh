@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Verifies the packed NuGet family before anything is tagged or pushed: one nupkg and snupkg per packages/* project,
 # each at the release version, MIT, README, the release commit, its assembly; family dependencies at the same version;
-# every dependency on the be sdk at the core pin (the nuspec floor); the contract on the kernel alone, with no framework
-# reference; test frameworks only in the Testing package.
+# every dependency on the be sdk at the core pin (the nuspec floor); the domain layer on the kernel alone and the contract
+# on the kernel and its domain layer, neither with a framework reference; test frameworks only in the Testing package.
 #
 #   verify-release-packages.sh <artifact-dir> <version> <commit>
 set -euo pipefail
@@ -49,9 +49,14 @@ for project in "${projects[@]}"; do
   if [ -n "$family" ] && grep -v "version=\"$version\"" <<< "$family" | grep -q .; then
     fail "$id: a family dependency is not at $version"
   fi
-  if [[ "$id" == *.Abstractions ]]; then
+  if [[ "$id" == *.Domain ]]; then
     others=$(grep -oE 'dependency id="[^"]+"' <<< "$nuspec" | grep -v 'id="WoD.Sdk.Beta.Be.Abstractions"' || true)
-    [ -z "$others" ] || fail "$id: the contract depends on more than the kernel: $others"
+    [ -z "$others" ] || fail "$id: the domain layer depends on more than the kernel: $others"
+    if grep -q 'frameworkReference' <<< "$nuspec"; then fail "$id: the domain layer carries a framework reference"; fi
+  fi
+  if [[ "$id" == *.Abstractions ]]; then
+    others=$(grep -oE 'dependency id="[^"]+"' <<< "$nuspec" | grep -v -e 'id="WoD.Sdk.Beta.Be.Abstractions"' -e "id=\"${id%.Abstractions}.Domain\"" || true)
+    [ -z "$others" ] || fail "$id: the contract depends on more than the kernel and its domain layer: $others"
     if grep -q 'frameworkReference' <<< "$nuspec"; then fail "$id: the contract carries a framework reference"; fi
   fi
   if [[ "$id" != *.Testing ]] && grep -Eq 'dependency id="(xunit|Microsoft.NET.Test.Sdk|AwesomeAssertions)' <<< "$nuspec"; then

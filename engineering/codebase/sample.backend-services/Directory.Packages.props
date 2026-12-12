@@ -11,7 +11,7 @@
     <BackendSdkVersion>11.0.10-beta</BackendSdkVersion>
   </PropertyGroup>
 
-  <!-- be sdk: one family, bumped together. The kernel (Result, AppError, IEvent) is the only package the contract takes. -->
+  <!-- be sdk: one family, bumped together. The kernel (Result, AppError, IEvent) is the only package the domain layer and the contract take. -->
   <ItemGroup>
     <PackageVersion Include="WoD.Sdk.Beta.Be.Abstractions" Version="$(BackendSdkVersion)" />
     <PackageVersion Include="WoD.Sdk.Beta.Be" Version="$(BackendSdkVersion)" />

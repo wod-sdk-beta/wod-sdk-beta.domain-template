@@ -8,6 +8,7 @@
 
 | Artifact | Registry | Line · tag | Install |
 |---|---|---|---|
+| `WoD.Sdk.Beta.Be.Sample.Domain` — shared entities, value objects, business enums | GitHub Packages | `11.y.z-beta` · `be-v*` | `dotnet add package WoD.Sdk.Beta.Be.Sample.Domain --prerelease` |
 | `WoD.Sdk.Beta.Be.Sample.Abstractions` — the contract | GitHub Packages | `11.y.z-beta` · `be-v*` | `dotnet add package WoD.Sdk.Beta.Be.Sample.Abstractions --prerelease` |
 | `WoD.Sdk.Beta.Be.Sample.Module` — Form 1, in process | GitHub Packages | `11.y.z-beta` · `be-v*` | `dotnet add package WoD.Sdk.Beta.Be.Sample.Module --prerelease` |
 | `WoD.Sdk.Beta.Be.Sample.Client` — Forms 2 and 3, over HTTP | GitHub Packages | `11.y.z-beta` · `be-v*` | `dotnet add package WoD.Sdk.Beta.Be.Sample.Client --prerelease` |

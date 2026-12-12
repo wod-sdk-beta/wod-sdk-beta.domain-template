@@ -6,7 +6,7 @@ Release helpers `publish-packages.yml` calls; each runs from anywhere in the rep
 |---|---|
 | `next-version.sh be\|fe` | prints the next version: `11.y.z-beta` from the newest `be-v*` tag; `0.0.z` from the higher of the newest `fe-v*` tag and the versions GitHub Packages holds (`npm view`, read with `WOD_PACKAGES_TOKEN`) |
 | `test-next-version.sh` | tests the version logic in throwaway repositories (CI: the delivery workflow's release-scripts check) |
-| `verify-release-packages.sh <dir> <version> <commit>` | one nupkg and snupkg per `packages/*` project: id, version, MIT, README, commit, assembly; be sdk floor = the `BackendSdkVersion` pin; family at one version |
+| `verify-release-packages.sh <dir> <version> <commit>` | one nupkg and snupkg per `packages/*` project: id, version, MIT, README, commit, assembly; be sdk floor = the `BackendSdkVersion` pin; family at one version; the domain layer on the kernel alone, the contract on the kernel and the domain layer |
 | `verify-published-packages.sh <version>` | polls GitHub Packages (`gh api` versions, `GH_TOKEN`) until every id shows the version |
 | `pack-smoke.sh <dir> <version>` | restores the packed family in a throwaway consumer and compiles both forms and the test kit |
 | `unlist-packages.sh <version> \| <id>@<version> …` | unlists a family version, or the named versions, on nuget.org with the trusted-publishing key; skips any never published; the workflow's delete job runs it after deleting from GitHub Packages |

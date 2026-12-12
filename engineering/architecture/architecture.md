@@ -5,7 +5,7 @@
 One contract, two registrations, one service that hosts the first.
 
 ```
-product Domain / Application ──► Abstractions (contract)
+product Domain / Application ──► Abstractions (contract) ──► Domain (entities, value objects, business enums)
 product composition root ──► Module (Form 1)  or  Client (Forms 2/3)
 service/Sample.Api ──► Module (ProjectReference), + HTTP mirror of the contract + hosted pages (apps/web)
 Client ──HTTP──► service/Sample.Api ──► Module ──► the service's store
@@ -19,7 +19,8 @@ Client ──HTTP──► service/Sample.Api ──► Module ──► the ser
 
 | Project | Responsibility |
 |---|---|
-| `packages/Abstractions` | the contract — broker, model, constants, errors; no DI, options or I/O |
+| `packages/Domain` | the domain layer — shared entities, value objects, business enums; the kernel only; none ships until a domain's first table |
+| `packages/Abstractions` | the contract — broker, model, constants, errors; references Domain and the kernel; no DI, options or I/O |
 | `packages/Module` | Form 1 over the module's store; embedded SQL migrations |
 | `packages/Client` | Forms 2/3 over the service's HTTP API |
 | `packages/Testing` | the fake and the conformance suite |
