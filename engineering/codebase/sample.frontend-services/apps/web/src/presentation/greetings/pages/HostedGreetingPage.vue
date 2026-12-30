@@ -1,14 +1,21 @@
-<script setup lang="ts">
-import { GreetingWidget } from '@wod-sdk-beta/fe-sample/kit';
+<script lang="ts">
 import type { HostedGreetingRequest } from '../../../domain/greetings/HostedGreetingRequest';
+
+/** Defines props for the hosted greeting page. */
+export interface HostedGreetingPageProps {
+  /** What the forwarding app asked for, decoded from the route. */
+  readonly request: HostedGreetingRequest;
+}
+</script>
+
+<script setup lang="ts">
+import { LinkItem } from '@wod-sdk-beta/fe/presentation/nav';
+import { GreetingWidget } from '@wod-sdk-beta/fe-sample/kit';
 
 /** Renders the hosted greeting page an app forwards to, and the way back to that app. */
 defineOptions({ name: 'HostedGreetingPage' });
 
-defineProps<{
-  /** What the forwarding app asked for, decoded from the route. */
-  request: HostedGreetingRequest;
-}>();
+defineProps<HostedGreetingPageProps>();
 </script>
 
 <template>
@@ -17,6 +24,6 @@ defineProps<{
     <section class="mt-8" aria-label="Greeting">
       <GreetingWidget :initial-name="request.name" />
     </section>
-    <a v-if="request.returnUrl" :href="request.returnUrl" class="mt-6 inline-block underline">Back to the app</a>
+    <LinkItem v-if="request.returnUrl" :href="request.returnUrl" class="mt-6">Back to the app</LinkItem>
   </main>
 </template>

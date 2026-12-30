@@ -19,5 +19,5 @@
 
 - Conformance: `GreetingsBrokerConformance` (`packages/Testing`) runs against the module, the client (in-process host
   or `CONFORMANCE_BASE_URL`), and the fake — `tests/Sample.Tests.Conformance`.
-- Hosted page: `/greet?name=&return_url=` — the forward target of `forwardToHostedGreeting`; it links back to an
-  absolute http(s) `return_url` only.
+- Hosted page: `/greet?name=&return_url=` — the forward target of `forwardToHostedGreeting`; it links back only to an
+  absolute http(s) `return_url` of an allowed origin: its own, or one the domain passes as `allowedOrigins`.

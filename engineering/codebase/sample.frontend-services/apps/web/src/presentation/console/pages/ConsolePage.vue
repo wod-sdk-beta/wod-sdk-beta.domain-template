@@ -1,19 +1,17 @@
 <script setup lang="ts">
+import { useSystemStatus } from '@wod-sdk-beta/fe/foundation/system';
 import { Button } from '@wod-sdk-beta/fe/presentation/actions';
 import { Card, InertPill } from '@wod-sdk-beta/fe/presentation/display';
 import { GreetingsStatusPanel } from '@wod-sdk-beta/fe-sample/admin';
 import { GreetingWidget, forwardToHostedGreeting } from '@wod-sdk-beta/fe-sample/kit';
-import { useSystemStatus } from '../../../application/system/UseSystemStatus';
 
-/**
- * Renders the console: the running versions, the fe-sample package's management screens (`./admin`) and both modes of
- * its kit, consumed through its exports.
- */
+/** Renders the console: the running versions, the greetings status panel and both modes of the greeting kit. */
 defineOptions({ name: 'ConsolePage' });
 
 const appVersion = __APP_VERSION__;
 const { status } = useSystemStatus();
 
+/** Forwards to the hosted greeting page with a sample name, which links back here. */
 function forward() {
   forwardToHostedGreeting({
     serviceUrl: window.location.origin,
@@ -27,10 +25,10 @@ function forward() {
   <main class="mx-auto min-h-screen max-w-2xl px-6 py-16 font-sans text-foreground">
     <header class="flex flex-wrap items-center gap-3">
       <h1 class="text-3xl font-semibold">Sample console</h1>
-      <div class="contents" aria-label="App version">
+      <div class="contents" role="group" aria-label="App version">
         <InertPill>app {{ appVersion }}</InertPill>
       </div>
-      <div v-if="status" class="contents" aria-label="API version">
+      <div v-if="status" class="contents" role="group" aria-label="API version">
         <InertPill>api {{ status.version }}</InertPill>
       </div>
     </header>

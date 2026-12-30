@@ -1,4 +1,4 @@
-/** Mirrors `GreetingModel` of the be contract: a greeting the capability served. */
+/** Represents a greeting the capability served, as the be contract's `GreetingModel` carries it. */
 export interface GreetingModel {
   /** The greeting text. */
   readonly message: string;

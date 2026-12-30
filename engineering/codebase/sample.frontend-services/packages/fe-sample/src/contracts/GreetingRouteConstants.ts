@@ -4,7 +4,7 @@ export const GreetingRouteConstants = {
   greetings: '/api/greetings',
   /** The query parameter that carries the name. */
   nameParameter: 'name',
-  /** The service's hosted greeting page, the target of the forward mode. */
+  /** The service's hosted greeting page. */
   hostedPage: '/greet',
   /** The hosted page's query parameter that carries the URL to return to. */
   returnUrlParameter: 'return_url',

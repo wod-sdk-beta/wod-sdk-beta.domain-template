@@ -1,12 +1,12 @@
 import { GreetingRouteConstants } from '../contracts';
 
-/** Describes a forward to the service's hosted greeting page. */
+/** Defines a forward to the service's hosted greeting page. */
 export interface HostedGreetingOptions {
   /** The running Sample service's origin. */
   readonly serviceUrl: string;
   /** The name the page starts with. */
   readonly name?: string;
-  /** Where the page links back to when the user is done. */
+  /** Where the page links back to when the user is done; the service links only to an origin it allows. */
   readonly returnUrl?: string;
 }
 

@@ -5,7 +5,7 @@ The Sample domain's UI, in two modes, plus the management screens a console comp
 - **Embed** — `GreetingWidget` greets through the Sample contract. It calls the consumer's own backend (Form 1, the
   default same-origin client) or the running Sample service (Forms 2 and 3, `createGreetingsClient({ baseUrl })`).
 - **Forward** — `forwardToHostedGreeting` sends the user to the service's hosted greeting page, which links back to
-  `returnUrl` when done.
+  `returnUrl` when done, for an origin the service allows (its own by default).
 - **Admin** — `GreetingsStatusPanel` probes the contract through the same client and shows whether it answers. The
   service's own console composes it; a central console or a product's admin page imports the same export.
 
@@ -26,9 +26,11 @@ import { GreetingRouteConstants, type GreetingModel } from '@wod-sdk-beta/fe-sam
 import { GreetingsStatusPanel } from '@wod-sdk-beta/fe-sample/admin';
 ```
 
-The widget and the panels are styled with Tailwind utilities on the fe sdk theme; add the package to the consumer's Tailwind sources:
+The widget and the panels are styled with Tailwind utilities on the fe sdk theme. The consumer's stylesheet imports the
+fe sdk's, which brings Tailwind, and adds this package to the Tailwind sources:
 
 ```css
+@import '@wod-sdk-beta/fe/styles.css';
 @source '../../node_modules/@wod-sdk-beta/fe-sample/dist';
 ```
 

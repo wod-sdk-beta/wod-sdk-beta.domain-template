@@ -1,73 +1,86 @@
+<script lang="ts">
+import type { GreetingsClient } from './CreateGreetingsClient';
+
+/** Defines props for the greeting widget. */
+export interface GreetingWidgetProps {
+  /** The contract endpoint to call; the consumer's own origin when omitted. */
+  readonly client?: GreetingsClient;
+
+  /** The name the field starts with. */
+  readonly initialName?: string;
+}
+</script>
+
 <script setup lang="ts">
+import { useAbortableRequest } from '@wod-sdk-beta/fe/foundation/async';
+import { ButtonType } from '@wod-sdk-beta/fe/foundation/dom';
+import { HttpStatus } from '@wod-sdk-beta/fe/foundation/http';
 import { Button } from '@wod-sdk-beta/fe/presentation/actions';
 import { Card } from '@wod-sdk-beta/fe/presentation/display';
-import { onScopeDispose, shallowRef } from 'vue';
+import { FailureAlert } from '@wod-sdk-beta/fe/presentation/feedback';
+import { Field, TextInput } from '@wod-sdk-beta/fe/presentation/forms';
+import { computed, shallowRef } from 'vue';
 import { GreetingConstants, type GreetingModel } from '../contracts';
-import { createGreetingsClient, type GreetingsClient } from './CreateGreetingsClient';
+import { createGreetingsClient } from './CreateGreetingsClient';
 
-/** Greets a name through the Sample contract — on the consumer's backend or on the running service. */
+/** Renders a form that greets a name through the Sample contract, on the consumer's backend or the service. */
 defineOptions({ name: 'GreetingWidget' });
 
-const props = withDefaults(
-  defineProps<{
-    /** The contract endpoint to call; the consumer's own origin when omitted. */
-    client?: GreetingsClient;
-    /** The name the field starts with. */
-    initialName?: string;
-  }>(),
-  { client: undefined, initialName: '' },
-);
+const props = withDefaults(defineProps<GreetingWidgetProps>(), { client: undefined, initialName: '' });
 
 const emit = defineEmits<{
   /** Fires with each greeting served. */
   greeted: [greeting: GreetingModel];
 }>();
 
-const client = props.client ?? createGreetingsClient();
+const client = computed(() => props.client ?? createGreetingsClient());
 const name = shallowRef(props.initialName);
-const message = shallowRef<string | null>(null);
-const error = shallowRef<string | null>(null);
-const pending = shallowRef(false);
-let controller: AbortController | null = null;
+/** The last name the contract refused; `key` numbers the refusals, so the same words are read out again. */
+const refusal = shallowRef<{ readonly name: string; readonly key: number } | null>(null);
 
-async function greet() {
-  controller?.abort();
-  const current = new AbortController();
-  controller = current;
-  pending.value = true;
-  error.value = null;
-
-  const result = await client.greet(name.value, current.signal);
-  if (current.signal.aborted) return;
-  pending.value = false;
-  if (result.ok) {
-    message.value = result.value.message;
-    emit('greeted', result.value);
-  } else {
-    message.value = null;
-    error.value = result.failure.status === 400 ? 'That name is not accepted.' : result.failure.message;
+const {
+  value: greeting,
+  failure,
+  isPending,
+  run,
+} = useAbortableRequest(async (signal, submitted: string) => {
+  const result = await client.value.greet(submitted, signal);
+  if (!signal.aborted && !result.ok && result.failure.status === HttpStatus.BadRequest) {
+    refusal.value = { name: submitted, key: (refusal.value?.key ?? 0) + 1 };
   }
-}
+  return result;
+});
 
-onScopeDispose(() => controller?.abort());
+/** The name field's error, while the field still holds the refused name. */
+const nameError = computed(() =>
+  failure.value?.status === HttpStatus.BadRequest && refusal.value?.name === name.value
+    ? 'That name is not accepted.'
+    : undefined,
+);
+
+/** A failure the name field does not explain. */
+const alertFailure = computed(() => (failure.value?.status === HttpStatus.BadRequest ? null : failure.value));
+
+/** Greets the typed name and reports the greeting served. */
+async function greet() {
+  const served = await run(name.value);
+  if (served) emit('greeted', served);
+}
 </script>
 
 <template>
   <Card class="p-6">
-    <form class="flex flex-wrap items-end gap-3" @submit.prevent="greet">
-      <label class="flex min-w-48 flex-1 flex-col gap-1 text-sm">
-        <span class="font-medium text-muted-foreground">Name</span>
-        <input
-          v-model="name"
-          name="name"
-          autocomplete="off"
-          :maxlength="GreetingConstants.maxNameLength"
-          class="rounded-md border border-border bg-background px-3 py-2"
-        />
-      </label>
-      <Button type="submit" :is-loading="pending">Greet</Button>
+    <form class="flex flex-wrap items-start gap-3" @submit.prevent="greet">
+      <Field label="Name" class="min-w-48 flex-1">
+        <TextInput v-model="name" name="name" autocomplete="off" :maxlength="GreetingConstants.maxNameLength" />
+        <template v-if="nameError" #error>
+          <span :key="refusal?.key" role="alert">{{ nameError }}</span>
+        </template>
+      </Field>
+      <!-- The top margin is the label's height, so the button stays level with the input when an error shows. -->
+      <Button class="mt-6.5" :type="ButtonType.Submit" :is-loading="isPending">Greet</Button>
     </form>
-    <p v-if="error" class="mt-4 text-destructive" role="alert">{{ error }}</p>
-    <p v-else-if="message" class="mt-4 text-xl" role="status">{{ message }}</p>
+    <FailureAlert v-if="alertFailure" class="mt-4" :failure="alertFailure" />
+    <p v-else-if="greeting && !failure" class="mt-4 text-xl" role="status">{{ greeting.message }}</p>
   </Card>
 </template>

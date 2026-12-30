@@ -2,7 +2,7 @@
 import { RouteAnnouncer } from '@wod-sdk-beta/fe/router';
 import { RouterView } from 'vue-router';
 
-/** Composes the Sample service's one app: its hosted pages and its console, each a route. */
+/** Renders the Sample service's one app: its hosted pages and its console, each a route. */
 defineOptions({ name: 'AppRoot' });
 </script>
 

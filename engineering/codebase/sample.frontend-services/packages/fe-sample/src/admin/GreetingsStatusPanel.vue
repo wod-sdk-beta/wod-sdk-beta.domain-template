@@ -1,54 +1,44 @@
-<script setup lang="ts">
-import { Button } from '@wod-sdk-beta/fe/presentation/actions';
-import { Card, InertPill, InertPillVariant } from '@wod-sdk-beta/fe/presentation/display';
-import { computed, onMounted, onScopeDispose, shallowRef } from 'vue';
-import type { GreetingModel } from '../contracts';
-import { createGreetingsClient, type GreetingsClient } from '../kit/CreateGreetingsClient';
+<script lang="ts">
+import type { GreetingsClient } from '../kit/CreateGreetingsClient';
 
-/**
- * Shows whether the greetings contract answers — a management panel for the service's console or any console that
- * imports `./admin`. It probes through the kit's client, so it reads the consumer's backend (Form 1) or the service.
- */
+/** Defines props for the greetings status panel. */
+export interface GreetingsStatusPanelProps {
+  /** The contract endpoint to probe; the consumer's own origin when omitted. */
+  readonly client?: GreetingsClient;
+}
+</script>
+
+<script setup lang="ts">
+import { useAbortableResource } from '@wod-sdk-beta/fe/foundation/async';
+import { Button, ButtonVariant } from '@wod-sdk-beta/fe/presentation/actions';
+import { Card, InertPill, InertPillVariant } from '@wod-sdk-beta/fe/presentation/display';
+import { FailureAlert } from '@wod-sdk-beta/fe/presentation/feedback';
+import { computed } from 'vue';
+import { createGreetingsClient } from '../kit/CreateGreetingsClient';
+
+/** Renders whether the greetings contract answers, on the consumer's backend or on the running service. */
 defineOptions({ name: 'GreetingsStatusPanel' });
 
-const props = withDefaults(
-  defineProps<{
-    /** The contract endpoint to probe; the consumer's own origin when omitted. */
-    client?: GreetingsClient;
-  }>(),
-  { client: undefined },
-);
+const props = withDefaults(defineProps<GreetingsStatusPanelProps>(), { client: undefined });
 
-const client = props.client ?? createGreetingsClient();
-const pending = shallowRef(true);
-const greeting = shallowRef<GreetingModel | null>(null);
-const failure = shallowRef<string | null>(null);
-let controller: AbortController | null = null;
+const client = computed(() => props.client ?? createGreetingsClient());
+/* A blank-name greeting is the one call every form answers. */
+const {
+  value: greeting,
+  failure,
+  isPending,
+  reload,
+} = useAbortableResource(client, (target, signal) => target.greet('', signal));
 
+/** The status pill's label and look. */
 const state = computed(() => {
-  if (pending.value) return { label: 'checking', variant: InertPillVariant.Neutral };
-  return greeting.value
-    ? { label: 'answering', variant: InertPillVariant.Success }
-    : { label: 'not answering', variant: InertPillVariant.Danger };
+  if (isPending.value) return { label: 'checking', variant: InertPillVariant.Neutral };
+  if (failure.value) return { label: 'not answering', variant: InertPillVariant.Danger };
+  return { label: 'answering', variant: InertPillVariant.Success };
 });
+
+/** The time of the last answer, in the reader's locale. */
 const answeredAt = computed(() => greeting.value && new Date(greeting.value.greetedAtUtc).toLocaleString());
-
-/** Probes the contract with a blank-name greeting, the one call every form answers. */
-async function check() {
-  controller?.abort();
-  const current = new AbortController();
-  controller = current;
-  pending.value = true;
-
-  const result = await client.greet('', current.signal);
-  if (current.signal.aborted) return;
-  pending.value = false;
-  greeting.value = result.ok ? result.value : null;
-  failure.value = result.ok ? null : result.failure.message;
-}
-
-onMounted(check);
-onScopeDispose(() => controller?.abort());
 </script>
 
 <template>
@@ -59,10 +49,10 @@ onScopeDispose(() => controller?.abort());
         <InertPill :variant="state.variant">{{ state.label }}</InertPill>
       </span>
     </div>
-    <p v-if="greeting" class="mt-3 text-sm text-muted-foreground">
+    <FailureAlert v-if="failure" class="mt-3" :failure="failure" />
+    <p v-else-if="greeting" class="mt-3 text-sm text-muted-foreground">
       Last answer <time :datetime="greeting.greetedAtUtc">{{ answeredAt }}</time>
     </p>
-    <p v-else-if="failure" class="mt-3 text-sm text-destructive" role="alert">{{ failure }}</p>
-    <Button class="mt-4" variant="outline" :is-loading="pending" @click="check">Check again</Button>
+    <Button class="mt-4" :variant="ButtonVariant.Outline" :is-loading="isPending" @click="reload">Check again</Button>
   </Card>
 </template>
